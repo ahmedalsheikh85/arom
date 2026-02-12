@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="OrderReceipt" t-inherit="point_of_sale.OrderReceipt" t-inherit-mode="extension" owl="1">
+        <xpath expr="//div[hasclass('before-footer')]" position="before">
+            <br/>
+            <div>
+                Total Items 
+                <span t-out="props.data.total_qty" class="pos-receipt-right-align"/>
+            </div>
+        </xpath>
+        <xpath expr="//t[@t-if='!props.basic_receipt']" position="replace">
+
+        </xpath>
+        <xpath expr="//div[@t-if='props.data.footer']" position="replace">
+            
+        </xpath>
+        <xpath expr="//OrderWidget[1]" position="replace">
+            <t t-set="total_qty_items" t-value="0"/>
+            <table class='sltech-receipt-orderlines' style="direction:rtl !important;">
+                <tr style="border-top: 1px solid darkgray; border-bottom: 1px solid darkgray;">
+                    <td style="width: 30%; font-size: 13px;text-align: center;font-weight: bold;">
+                        اسم المنتج
+                    </td>
+                    <td style="width: 15%; font-size: 13px;text-align: center;font-weight: bold;">
+                        الكمية
+                    </td>
+                    <td style="width: 15%; font-size: 13px;text-align: center;font-weight: bold;">
+                        السعر
+                    </td>
+                    <td style="width: 15%; font-size: 13px;text-align: center;font-weight: bold;">
+                        الخصم
+                    </td>
+                    <td style="width: 15%; font-size: 13px;text-align: center;font-weight: bold;">
+                        الإجمالي
+                    </td>
+                </tr>
+                <t t-set="seq" t-value="0"/>
+                <t t-foreach="props.data.orderlines" t-as="orderline" t-key="seq">
+                    <tr style="border-top: 1px solid darkgray; border-bottom: 1px solid darkgray;">
+                        <td style="font-size: 13px; text-align:center;">
+                            <span style="text-align:center;">
+                                <t t-esc="orderline.productName"/>
+                            </span>
+                        </td>
+                        <td style="  font-size: 13px; text-align:center;">
+                            <span style="text-align:center;">
+                                <t t-esc="orderline.qty"/>
+                                <t t-set="total_qty_items" t-value="orderline.qty+total_qty_items"/>
+                            </span>
+                        </td>
+                        <td style="  font-size: 13px; text-align:center;" dir="ltr">
+                            <span style="text-align:center;">
+                                <t t-esc="orderline.unitPrice"/>
+                            </span>
+                        </td>
+                        <td style="  font-size: 13px; text-align:center;" dir="ltr">
+                            <span style="text-align:center;">
+                                <t t-esc="orderline.discount" t-if="orderline.discount"/>
+                                <span t-if="!orderline.discount">0</span>
+                                %
+                            </span>
+                        </td>
+                        <td style="  font-size: 13px; text-align:right;" dir="ltr">
+                            <span style="text-align:center;">
+                                <t t-esc="orderline.price"/></span>
+                        </td>
+                    </tr>
+                    <t t-set="seq" t-value="seq + 1"/>
+                </t>
+            </table>
+
+            <div style="text-align: left; direction: ltr !important;font-weight: bold;">
+                <table class='sltech-receipt-orderlines-detail'
+                       style="direction:rtl !important;width: 50%; text-align: left;font-weight: bold;">
+                    <tr style=" border-bottom: 1px solid darkgray;">
+                        <td style="width: 40%; font-size: 13px;text-align: center;">
+                            الاجمالي
+                        </td>
+                        <td style="width: 60%; font-size: 13px;text-align: center;">
+                            <t t-esc="props.formatCurrency(props.data.amount_total - props.data.amount_tax)"/>
+                        </td>
+                    </tr>
+                    <tr style="border-top: 1px solid darkgray; border-bottom: 1px solid darkgray;">
+                        <td style="width: 40%; font-size: 13px;text-align: center;">
+                            VAT 15%
+                        </td>
+                        <td style="width: 60%; font-size: 13px;text-align: center;">
+                            <span style="text-align:center;font-size: 13px;"><t t-esc="props.formatCurrency(props.data.amount_tax)" /></span>
+                        </td>
+                    </tr>
+                    <tr style="border-top: 1px solid darkgray; border-bottom: 1px solid darkgray;">
+                        <td style="width: 40%; font-size: 13px;text-align: center;">
+                            المجموع
+                        </td>
+                        <td style="width: 60%; font-size: 13px;text-align: center;">
+                            <t t-esc="props.formatCurrency(props.data.amount_total)"/>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div style="text-align: right; direction: rtl !important;font-weight: bold;">
+                <h4>طريقة الدفع:</h4>
+                <table style="direction:rtl !important;width: 50%; text-align: right;font-weight: bold;">
+                    <t t-foreach="props.data.paymentlines" t-as="line" t-key="line_index">
+                        <tr style="text-align:right;">
+                            <td style="width: 33%;">
+                                <span><t t-esc="line.name" /></span>
+                            </td>
+                            <td style="width: 33%;">
+                                <span style="font-size: 13px;"><t t-esc="props.formatCurrency(line.amount)" /></span>
+                            </td>
+                        </tr>
+                    </t>
+                </table>
+            </div>
+
+            <div class="pos-receipt-center-align" style="direction: rtl !important;">
+                <p style='text-align: center;font-weight:bold;font-size: 13px;'>سياسة الإسترجاع | Refund Terms</p>
+                <p style='text-align: center;font-weight:bold;font-size: 13px;'>عميلنا العزيز</p>
+                <p style='text-align: center;font-weight:bold;font-size: 13px;'>لك الحق في ارجاع أو استبدال مشترياتك وفق الشروط والأحكام التالية:</p>
+                <div style="white-space:pre-line;font-weight:regular;font-size: 13px;">
+                    <t t-esc="props.data.footer"/>
+                </div>
+            </div>
+
+            <t t-if="props.data.name">
+                <br/>
+                <div style="text-align: center;">
+                    <div id="barcode">
+                        <img style="width:75;height: 75px;" t-att-src="props.data.barcode"/>
+                    </div>
+                    <span>Thank You, visit again</span>
+                </div>
+                <br/>
+                <div style="text-align:center; direction: ltr !important;">
+                    <span style="font-size: 11px;">DATE: </span>
+                    <span style="font-size: 11px;">
+                        <t t-if="props.data.date">
+                            <t t-esc="props.data.date" t-translation="off"/>
+                        </t>
+                        <t t-else="">
+                            <t t-if="props.data.date.validation_date">
+                                <t t-esc="props.data.date.validation_date"/>
+                            </t>
+                        </t>
+                    </span>
+                    <span> - </span>
+                    <span style="font-size: 11px;" t-translation="off">Order Number: </span>
+                    <span style="font-size: 11px;">
+                        <t t-esc="props.data.name.substr(props.data.name.indexOf(' '))"/>
+                    </span>
+                </div>
+                <br/>
+                <div style="text-align:center;">
+                    <span style="font-size: 12px;" t-translation="off">Website: </span>
+                    <span style="font-size: 12px;">
+                        <t t-esc="props.data.headerData.company.website"/>
+                    </span>
+                    <span> | </span>
+                    <span style="font-size: 12px;" t-translation="off">Email: </span>
+                    <span style="font-size: 12px;">
+                        <t t-esc="props.data.headerData.company.email"/>
+                    </span>
+                </div>
+            </t>
+        </xpath>
+        <xpath expr="//div[@id='order-date']/.." position="replace">
+            
+        </xpath>
+        <!-- <xpath expr="//div[hasclass('after-footer')]" position="before">
+            <t t-if="env.services.pos.config.show_barcode">
+                <div style="text-align: center;">
+                    <img t-att-src="`/report/barcode/Code128/${props.data.barcode}?&amp;width=350&amp;height=100`" style="width:400px;height:100px" /><br/>
+                    <span t-out="props.data.barcode" class="fs-5"/>
+                </div>
+            </t>
+        </xpath>  -->
+    </t>
+
+    <t t-inherit="point_of_sale.ReceiptHeader" t-name="ReceiptHeader" t-inherit-mode="extension" owl="1">
+        <xpath expr="//img" position="replace">
+            <div class="text-center">
+                <strong>Welcome</strong>
+            </div>
+            <img t-if="this.env.services.pos.config.image" t-attf-src="/web/image?model=pos.config&amp;field=image&amp;id={{ this.env.services.pos.config.id }}" class="pos-receipt-logo"/>
+            <img t-if="!this.env.services.pos.config.image" t-attf-src="/web/image?model=res.company&amp;id={{props.data.company.id}}&amp;field=logo" alt="Logo" class="pos-receipt-logo"/>
+        </xpath>
+        <xpath expr="//div[@t-if='props.data.company.name']/.." position="attributes">
+            <attribute name="style" separator="" add="" remove="" value="">display: none;</attribute>
+        </xpath>
+        <!-- <xpath expr="//div[@t-if='props.data.trackingNumber and !props.data.bigTrackingNumber']" position="replace">
+            
+        </xpath> -->
+        <xpath expr="//t[@t-if='props.data.is_gcc_country']" position="replace">
+            
+        </xpath>
+        <xpath expr="//div[@t-if='props.data.is_gcc_country']" position="replace">
+            
+        </xpath>
+        <xpath expr="//img[@t-if='props.data.qr_code']/.." position="after">
+            <t t-if="!props.data.is_refund" >
+                <div class="text-center" dir="ltr">
+                    <span style="font-weight: bold;">Simplified Tax Invoice</span>
+                    <span style="font-weight: bold;"> | </span>
+                    <span style="font-weight: bold;">فاتورة ضريبية مبسطة</span>
+                </div>
+                
+            </t>
+            <t t-else="">
+            <div class="text-center" dir="ltr">
+                <span style="font-weight: bold;">Credit Note</span>
+                <span style="font-weight: bold;"> | </span>
+                <span style="font-weight: bold;">اٍشعار دائن</span>
+            </div>
+                
+            </t>
+            <div style="text-align:left;">
+                <t t-if='props.data.company.phone'>
+                        <p style="font-size: 13px;">
+                        <span style="font-weight: bold;" t-translation="off">Phone: </span>
+                            <span><t t-esc="props.data.company.phone" /></span>
+                    </p>
+                </t>
+                <t t-if='props.data.company.vat'>
+                        <p style="font-size: 13px;">
+                        <span style="font-weight: bold;" t-translation="off">VAT Number: </span>
+                            <span><t t-esc="props.data.company.vat" /></span>
+                    </p>
+                </t>
+                <t t-if='props.data.branch'>
+                        <p style="font-size: 13px;">
+                        <span style="font-weight: bold;" t-translation="off">Branch: </span>
+                            <span><t t-esc="props.data.branch" /></span>
+                    </p>
+                </t>
+
+                <t t-if="props.data.client">
+                    <p style="font-size: 13px;direction:ltr;">
+                        <u style="font-weight: bold;" t-translation="off">Customer name: </u>
+                        <span><t t-esc="props.data.client.name" /></span>
+                    </p>
+                    <p style="font-size: 13px;direction:ltr;">
+                        <u style="font-weight: bold;" t-translation="off">VAT No. for customer: </u>
+                        <span><t t-esc="props.data.client.vat or ''" /></span>
+                    </p>
+                </t>
+
+            </div>
+        </xpath>
+    </t>
+</templates>

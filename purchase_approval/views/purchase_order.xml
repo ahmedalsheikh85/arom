@@ -1,0 +1,60 @@
+<odoo>
+  <data>
+    <record model="ir.ui.view" id="purchase_order_form_inherit_approval">
+        <field name="name">purchase.purchase.order.form.inherit.approval</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="dim_approved" invisible="1"/>
+                <field name="dep_approved" invisible="1"/>
+                <field name="current_emp_id" invisible="1"/>
+                <field name="department_id" invisible="1"/>
+                <field name="department_coach_id" invisible="1"/>
+                <field name="department_manager_id" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']//list//field[@name='product_qty']" position="before">
+                <!-- <field name="current_emp_id" invisible="1"/>
+                <field name="department_id" invisible="1"/>
+                <field name="department_coach_id" invisible="1"/>
+                <field name="department_manager_id" invisible="1" /> -->
+            </xpath>
+            <!-- Submit buttons -->
+            <xpath expr="//button[@name='button_confirm'][1]" position="replace">
+                    <button name="action_dm_submit" type="object" invisible="state not in ('draft')" string="Submit To Direct Manager Approval" class="oe_highlight"/>
+                    <button name="direct_manager_approval" type="object" groups="purchase_approval.groups_direct_manager_purchase_approval" invisible="state not in ('direct_manager_approve','sent')" string="Direct Manager Approval" class="oe_highlight"/>
+                    <button name="manager_approval" groups="purchase_approval.groups_department_purchase_approval" type="object" invisible="state not in ('department_manager_approve')" string="Department Manager Approval" class="oe_highlight"/>
+                    <button name="button_cancel" invisible="state not in ('draft', 'to approve', 'sent', 'purchase')" string="Cancel" type="object" data-hotkey="x"/>
+            </xpath>
+
+            <xpath expr="//header" position="inside">
+                <button name="action_confirm" type="object" invisible="1" string="Confirm" groups="purchase_approval.groups_manager_purchase_approval" class="oe_highlight"/>
+                <button name="action_confirm_mg" invisible="1" type="object"  string="Confirm" groups="purchase_approval.groups_manager_purchase_approval" class="oe_highlight"/>
+            </xpath>
+             <xpath expr="//button[@name='button_cancel']" position="replace">
+                 <button name="button_cancel" invisible="state != 'done'" string="Cancel" type="object" data-hotkey="x" />
+            </xpath>
+                 <xpath expr="//button[@name='button_draft']" position="replace">
+                    <button name="button_draft" invisible="state not in ('cancel','direct_manager_approve','department_manager_approve')" string="Set to Draft" type="object" data-hotkey="o"/>            </xpath>
+
+            <xpath expr="//button[@name='button_confirm']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="purchase_order_view_tree" model="ir.ui.view">
+        <field name="name">purchase.order.view.tree.inherit</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_kpis_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="create_date"/>
+                <field name="date_approve" optional="hide"/>
+            </xpath>
+        </field>
+
+
+    </record>
+
+  </data>
+</odoo>

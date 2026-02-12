@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List View -->
+    <record id="view_payment_approval_tree" model="ir.ui.view">
+        <field name="name">payment.request.list</field>
+        <field name="model">payment.request</field>
+        <field name="priority">16</field>
+        <field name="arch" type="xml">
+            <list string="Payment Requests">
+                <field name="name"/>
+                <field name="request_type"/>
+                <field name="purchase_order_id"/>
+                <field name="requester_emp_id"/>
+                <field name="requester_partner_id"/>
+                <field name="order_date"/>
+                <field name="approve_date"/>
+                <field name="amount"/>
+                <field name="paid_amount"/>
+                <field name="remaining_amount"/>
+                <field name="payment_state" widget="badge"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_payment_approval_search" model="ir.ui.view">
+        <field name="name">payment.request.search</field>
+        <field name="model">payment.request</field>
+        <field name="priority">16</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="request_type"/>
+                <field name="purchase_order_id"/>
+                <field name="requester_emp_id"/>
+                <field name="requester_partner_id"/>
+                <field name="department_id"/>
+                <field name="state"/>
+                <field name="payment_state"/>
+
+                <filter string="Draft" name="draft" domain="[('state','=','draft')]"/>
+                <filter string="Pending Approval" name="pending" domain="[('state','in',['deb_approval','account_review','account_confirm','purchase_order_check'])]"/>
+                <filter string="Approved" name="approved" domain="[('state','=','approval')]"/>
+                <filter string="Completed" name="done" domain="[('state','=','done')]"/>
+                <filter string="Rejected" name="rejected" domain="[('state','=','reject')]"/>
+
+                <!-- فلاتر جديدة -->
+                <filter string="With PO" name="with_po" domain="[('purchase_order_id', '!=', False)]"/>
+                <filter string="Without PO" name="without_po" domain="[('purchase_order_id', '=', False)]"/>
+
+                <group expand="0" string="Group By">
+                    <filter string="Request Type" name="req_type" context="{'group_by': 'request_type'}"/>
+                    <filter string="Department" name="department" context="{'group_by': 'department_id'}"/>
+                    <filter string="Status" name="status" context="{'group_by': 'state'}"/>
+                    <filter string="Payment Status" name="payment_status" context="{'group_by': 'payment_state'}"/>
+                    <filter string="Purchase Order" name="purchase_order" context="{'group_by': 'purchase_order_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_payment_approval_form" model="ir.ui.view">
+        <field name="name">payment.request.form</field>
+        <field name="model">payment.request</field>
+        <field name="priority">16</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="can_approve" invisible="1" />
+                <field name="can_submit" invisible="1" />
+                <header>
+                    <!-- Approval Buttons -->
+                    <button name="action_submit" type="object" string="Submit for Approval" class="btn-primary"
+                            groups="payment_request.groups_payment_user_approval"
+                            invisible="state != 'draft' or not can_submit"/>
+
+                    <button name="action_dp_submit" type="object" string="Approve" class="btn-primary"
+                            groups="payment_request.groups_payment_department_approval,payment_request.groups_manager_payment_approval"
+                            invisible="state != 'deb_approval' or not can_approve"/>
+
+                    <button name="action_audit_submit" type="object" string="Approve" class="btn-primary"
+                            groups="payment_request.groups_auditor_payment_approval,payment_request.groups_manager_payment_approval"
+                            invisible="state != 'account_review' or not can_approve"/>
+
+                    <button name="action_bank_submit" type="object" string="Approve" class="btn-primary"
+                            groups="payment_request.groups_bank_payment_approval,payment_request.groups_manager_payment_approval"
+                            invisible="state != 'account_confirm' or not can_approve"/>
+
+                    <!-- New button for PO Check -->
+                    <button name="action_po_check_submit" type="object" string="Approve PO Check" class="btn-primary"
+                            groups="payment_request.groups_po_payment_approval,payment_request.groups_manager_payment_approval"
+                            invisible="state != 'purchase_order_check' or not can_approve"/>
+
+                    <!-- Action Buttons -->
+                    <button name="action_reject" type="object" string="Reject" class="btn-secondary"
+                            groups="payment_request.groups_payment_department_approval,
+                                    payment_request.groups_manager_payment_approval,
+                                    payment_request.groups_auditor_payment_approval,
+                                    payment_request.groups_bank_payment_approval,
+                                    payment_request.groups_po_payment_approval"
+                            invisible="state not in ['deb_approval','account_review','account_confirm','purchase_order_check','approval'] or not can_approve"/>
+
+                    <button name="action_draft" type="object" string="Reset to Draft" class="btn-secondary"
+                            groups="payment_request.groups_manager_payment_approval,account.group_account_manager"
+                            invisible="state not in ['deb_approval','account_review','account_confirm','purchase_order_check','approval','reject'] or not can_approve"/>
+
+                    <button name="create_payment" type="object" string="Create Payment" class="btn-primary"
+                            groups="payment_request.groups_create_payment,payment_request.groups_manager_payment_approval"
+                            invisible="state != 'approval' or hide_button"/>
+
+                    <!-- Status Bar -->
+                    <field name="state" widget="statusbar" 
+                           statusbar_visible="draft,deb_approval,account_review,account_confirm,purchase_order_check,approval,done,reject" 
+                           clickable="true"/>
+                </header>
+
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <!-- زر أمر الشراء الجديد -->
+                        <button class="oe_stat_button" name="open_po" type="object" 
+                                icon="fa-shopping-cart" 
+                                invisible="not purchase_order_id">
+                            <div class="o_form_field o_stat_info">
+                                
+                                <field name="purchase_order_id" 
+                                        widget="statinfo" 
+                                        options="{'clickable': true}"/>
+                            </div>
+                        </button>
+
+                        <button class="oe_stat_button" name="open_payment" type="object" icon="fa-money">
+                            <field name="payment_count" widget="statinfo" string="Payments"/>
+                        </button>
+                        <div class="oe_stat_button" icon="fa-usd">
+                            <field name="paid_amount" widget="statinfo" string="Paid Amount"/>
+                        </div>
+                        <div class="oe_stat_button" icon="fa-clock-o">
+                            <field name="remaining_amount" widget="statinfo" string="Remaining"/>
+                        </div>
+                    </div>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" class="oe_inline"/>
+                        </h1>
+                    </div>
+
+                    <group string="Request Information">
+                        <group string="General">
+                            <field name="request_type" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="Purchase Order Link" invisible="request_type != 'po'">
+                            <field name="eligible_purchase_orders_ids" invisible="1" />
+                            <field name="purchase_order_id" 
+                                   readonly="state != 'draft'"
+                                   placeholder="Select a Purchase Order..." domain="[('id', 'in', eligible_purchase_orders_ids)]" />
+                            <field name="po_total_amount" readonly="1" string="PO Total Amount"/>
+                            <field name="po_remaining_invoice_amount" readonly="1" string="PO Remaining Invoice Amount"/>
+                        </group>
+
+                        <group string="Requester Details" invisible="request_type == 'po'">
+                            <field name="by_employee" readonly="state != 'draft'"/>
+                            <field name="requester_emp_id" readonly="state != 'draft'" invisible="not by_employee"/>
+                            <field name="requester_partner_id" readonly="state != 'draft'" invisible="by_employee"/>
+                            <field name="user_id" readonly="1"/>
+                        </group>
+
+                        <group string="Dates &amp; Department">
+                            <field name="order_date" readonly="1"/>
+                            <field name="approve_date" readonly="1"/>
+                            <field name="department_id" readonly="1"/>
+                            <field name="department_manager_id" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <group string="Amount Information">
+                        <group string="Amount Details">
+                            <field name="amount" readonly="state in ['approval', 'done', 'reject']"
+                                   required="not purchase_order_id"
+                                   placeholder="Enter amount or select PO for auto-fill"/>
+                            <field name="paid_amount" readonly="1"/>
+                            <field name="remaining_amount" readonly="1"/>
+                            <field name="currency_id" readonly="state != 'draft'" widget="selection"/>
+                        </group>
+                        <group string="Status">
+                            <field name="payment_state" widget="badge" readonly="1"/>
+                            <field name="state" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <group string="Additional Information">
+                        <field name="note" nolabel="1" placeholder="Enter any additional notes..."/>
+                    </group>
+                </sheet>
+
+                <chatter />
+            </form>
+        </field>
+    </record>
+
+    <record id="action_payment_open_approval" model="ir.actions.act_window">
+        <field name="name">Payment Requests</field>
+        <field name="res_model">payment.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_payment_approval_tree"/>
+        <field name="search_view_id" ref="view_payment_approval_search"/>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first payment request!
+            </p>
+        </field>
+    </record>
+
+    <menuitem name="Payment Request" id="menu_payment_request" sequence="55" web_icon="payment_request,static/description/icon.jpeg">
+        <menuitem name="Payment Requests" id="menu_payment_orders" sequence="1"
+                  action="action_payment_open_approval"
+                  groups="account.group_account_manager,payment_request.groups_payment_user_approval,payment_request.groups_payment_department_approval,payment_request.groups_manager_payment_approval,payment_request.groups_po_payment_approval"/>
+    </menuitem>
+</odoo>

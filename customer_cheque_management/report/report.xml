@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_cash_cheque_receipt">
+        <t t-foreach="docs" t-as="o">
+            <t t-call="web.basic_layout">
+                <t t-if="not o" t-set="o" t-value="doc" />
+                <t t-set="o" t-value="o.with_context({'lang':'en_US'})" />
+                <t t-if="not company">
+                    <!-- Multicompany -->
+                    <t t-if="company_id">
+                        <t t-set="company" t-value="company_id" />
+                    </t>
+                    <t t-elif="o and 'company_id' in o and o.company_id.sudo()">
+                        <t t-set="company" t-value="o.company_id.sudo()" />
+                    </t>
+                    <t t-else="else">
+                        <t t-set="company" t-value="res_company" />
+                    </t>
+                </t>
+
+                <div class="header" style="font-family:MonixBold ;direction: rtl;">
+                    <div class="row">
+
+                        <div class="col-6" style="text-align:right;">
+                            <strong>
+                                <span style=" font-weight: bold;color:#2666ae;  font-size: 19px;"
+                                    t-raw="company.other_name" />
+                            </strong>
+                            <br />
+                            <span style=" font-weight: bold;color:#2666ae;  font-size: 19px;"
+                                t-raw="company.other_name1" />
+
+                            <!-- <span style="color:#808080;  font-size: 22px;"
+                            t-esc="company.other_name1" /> -->
+                        </div>
+                        <div class="col-6" style="text-align:left;margin-top:10px">
+                            <img t-if="company.logo" t-att-src="image_data_uri(company.logo)"
+                                style="max-height: 100px;"
+                                alt="Logo" />
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="footer "
+                    style="font-family:MonixBold ;direction: rtl;border-top: 1px solid #2666ae;">
+                    <div class="">
+                        <div class="row">
+                            <div class="col-4" style="text-align:right;">
+                                <span t-if="company.report_footer_text_arabic1"
+                                    style="color:#2666ae;  font-size: 13px;"
+                                    t-field="company.report_footer_text_arabic1" />
+                            </div>
+                            <div class="col-4 text-center">
+                                <!-- <img t-if="company.logo"
+                                t-att-src="image_data_uri(company.logo)" style="max-height: 60px;"
+                                alt="Logo" />
+                            <br />
+                            <strong style="font-size: 15px;color:#2666ae;" t-esc="company.email" /> -->
+                            </div>
+                            <div class="col-4" style="text-align:left;margin-left:-10px">
+                                <span style="color:#2666ae; font-size: 13px;"
+                                    t-if="company.report_footer_text_english1"
+                                    t-field="company.report_footer_text_english1" />
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="page"
+                    style="font-family: MonixBold; border: 1px solid #000; padding: 10px; width: 95%; margin: auto; font-size: 18px;">
+
+                    <!-- Header -->
+                    <div style="text-align: center; border-bottom: 2px solid #000;">
+
+                        <h3 t-if="o.payment_type in ['cash', 'network'] or o.state == 'collected'" style="margin-top: 8px;">Receipt Voucher</h3>
+                        <h3 t-if="o.payment_type in ['transfer', 'cheque'] and o.state != 'collected'" style="margin-top: 8px;">Received Voucher</h3>
+
+                        <h3 t-if="o.payment_type in ['cash', 'network'] or o.state == 'collected'" style="margin-top: 8px;">سند قبض</h3>
+                        <h3 t-if="o.payment_type in ['transfer', 'cheque'] and o.state != 'collected'" style="margin-top: 8px;">سند استلام</h3>
+                    </div>
+
+                    <!-- Body -->
+                    <div style="font-size: 13px; padding: 10px;">
+
+                    <table dir="rtl" style="width:100%; border-collapse:collapse; font-size: 18px;">
+                        <tr>
+                            <td width="30%">
+                                <div class="row">
+                                    <div class="col-3">التاريخ:</div>
+                                    <div class="col-6 text-center"><t t-esc="o.get_date()"/></div>
+                                    <div class="col-3 text-left" style="direction: ltr;">Date:</div>
+                                </div>
+                            </td>
+                            <td class="text-center" width="40%"><t t-esc="o.name"/></td>
+                            <td width="30%">
+                                <div class="row">
+                                    <div class="col-4">المبلغ:</div>
+                                    <div class="col-4 text-center"><t t-esc="o.amount"/></div>
+                                    <div class="col-4 text-left" style="direction: ltr;">Amount:</div>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+
+                        
+
+                    </div>
+                    <div style="border: 1px solid #000; padding: 10px; ">
+                        <table style="width:100%; border-collapse:collapse;">
+                            <tr>
+                                <td style="width:30%; text-align:left;">Received From Mr. / Ms.:</td>
+                                <td
+                                    style="width:40%; text-align:center; border-bottom:1px dotted #000;">
+                                    <span t-field="o.partner_id.name" />
+                                </td>
+                                <td style="width:30%; text-align:right; direction:rtl;">استلمنا من
+                                    السيد
+                                    / السادة :</td>
+                            </tr>
+
+                            <tr>
+                                <td style="text-align:left;">The Sum of:</td>
+                                <td style="text-align:center; border-bottom:1px dotted #000;">
+                                    <span t-esc="o.number_to_words" />
+                                </td>
+                                <td style="text-align:right; direction:rtl;">مبلغ وقدره :</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align:left;">Operation Type:</td>
+                                <td style="text-align:center; border-bottom:1px dotted #000;">
+                                    <span t-esc="o.get_type()" />
+                                </td>
+                                <td style="text-align:right; direction:rtl;">نوع العملية:</td>
+                            </tr>
+
+                            
+                            
+                            <tr>
+                                <td style="text-align:left;">Transfer/Cheque/Receipt No.:</td>
+                                <td style="text-align:center; border-bottom:1px dotted #000;">
+                                    <span t-field="o.ref" />
+                                </td>
+                                <td style="text-align:right; direction:rtl;">تحويل\شيك\إيصال رقم:</td>
+                            </tr>
+
+                            <tr>
+                                <td style="text-align:left;">On Bank:</td>
+                                <td style="text-align:center; border-bottom:1px dotted #000;">
+                                    <span t-field="o.bank_id.name" />
+                                </td>
+                                <td style="text-align:right; direction:rtl;">على بنك :</td>
+                            </tr>
+
+                            <tr>
+                                <td style="text-align:left;">Due Date:</td>
+                                <td style="text-align:center; border-bottom:1px dotted #000;">
+                                    <span t-esc="o.cheque_date.strftime('%Y-%m-%d')" />
+                                </td>
+                                <td style="text-align:right; direction:rtl;">تاريخ الاستحقاق :</td>
+                            </tr>
+
+                            <tr>
+                                <td style="text-align:left;">Payment Reason:</td>
+                                <td style="text-align:center; border-bottom:1px dotted #000;">
+                                    <span t-esc="o.get_payment_reason()" />
+                                </td>
+                                <td style="text-align:right; direction:rtl;">سبب الدفع :</td>
+                            </tr>
+
+                            <tr>
+                                <td style="text-align:left; vertical-align:top;">Being for:</td>
+                                <td style="text-align:center; border-bottom:1px dotted #000;"><t t-esc="o.notes"/></td>
+                                <td style="text-align:right; direction:rtl; vertical-align:top;">وذلك
+                                    عن
+                                    :</td>
+                            </tr>
+                        </table>
+
+                        <!-- Signatures -->
+                        <br />
+                        <br />
+                        
+
+                    </div>
+
+                </div>
+            </t>
+
+
+        </t>
+
+    </template>
+
+    <record id="action_report_action_name" model="ir.actions.report">
+        <field name="name">Receipt Voucher</field>
+        <field name="model">customer.cheque</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">customer_cheque_management.report_cash_cheque_receipt</field>
+        <field name="report_file">customer_cheque_management.report_cash_cheque_receipt</field>
+        <field name="print_report_name">'%s' % object.name</field>
+        <field name="binding_model_id" ref="model_customer_cheque" />
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

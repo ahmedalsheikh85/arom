@@ -1,0 +1,16 @@
+<odoo>
+    <data>
+        <record id="cron_send2whats" model="ir.cron">
+            <field name="name">Send Pos Order To whats app</field>
+            <field name="model_id" ref="point_of_sale.model_pos_order"/>
+            <field name="state">code</field>
+            <field name="code">model.send_order_2_whats()</field>
+            <!-- run every hour -->
+          <field name="interval_number">1</field>
+          <field name="interval_type">hours</field>
+          <!-- -1 = unlimited -->
+          <field name="active">False</field>
+        </record>
+
+    </data>
+</odoo>

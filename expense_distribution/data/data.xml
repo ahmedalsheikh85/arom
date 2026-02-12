@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- sequence for expense distribution -->
+    <data noupdate="1">
+
+        <record id="expense_distribution_sequence" model="ir.sequence">
+            <field name="name">Expense Distribution</field>
+            <field name="code">expense.distribution</field>
+            <field name="prefix">EXP-D-</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+    </data>
+    
+
+</odoo>

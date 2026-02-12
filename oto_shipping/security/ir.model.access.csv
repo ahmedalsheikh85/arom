@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_oto_shipping_config_base_user,oto.shipping.config.base.user,model_oto_shipping_config,,1,0,0,0
+access_oto_shipping_config_base_system,oto.shipping.config.base.system,model_oto_shipping_config,base.group_system,1,1,1,1
+access_kit_product_queue_system,kit.product.queue.system,model_kit_product_queue,,1,1,1,1

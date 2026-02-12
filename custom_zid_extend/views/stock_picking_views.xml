@@ -1,0 +1,25 @@
+<odoo>
+    <data>
+        <record id="view_picking_form_inherit_zid" model="ir.ui.view">
+            <field name="name">stock.picking.form.inherit.zid</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_form"/>
+            <field name="arch" type="xml">
+                <field name="company_id" position="after">
+                    <field name="company_id"/>
+                </field>
+            </field>
+        </record>
+
+        <record id="view_picking_search_inherit_zid" model="ir.ui.view">
+            <field name="name">stock.picking.search.inherit.zid</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_pickingtype_filter"/>
+            <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="zid_id"/>
+            </field>
+            </field>
+        </record>
+    </data>
+</odoo>

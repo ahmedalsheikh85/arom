@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <record id="product_classification_category" model="ir.module.category">
+            <field name="name">Product Classification</field>
+            <field name="sequence">10</field>
+        </record>
+        <!-- Aromatic Products -->
+         <record id="group_aromatic" model="res.groups">
+            <field name="name"> Aromatic products</field>
+             <field name="category_id" ref="product_classification_category"/>
+         </record>
+         <!-- Aromatic Rules -->
+        <record id="record_rule_aromatic_group_product" model="ir.rule">
+            <field name="name"> aromatic Group Product Rule</field>
+            <field name="model_id" ref="model_product_template"/>
+            <field name="domain_force">[('aromatic', '=', True)]</field>
+            <field name="groups" eval="[(4, ref('product_classification_custom.group_aromatic'))]"/>
+        </record>
+        <record id="ar_product_group1" model="ir.model.access">
+            <field name="name">aromatic Group Product Access</field>
+            <field name="model_id" ref="model_product_template"/>
+            <field name="group_id" ref="product_classification_custom.group_aromatic"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+        <!-- End Aromatic Rule -->
+        <!-- Rasma Products -->
+         <record id="group_Rasma" model="res.groups">
+            <field name="name"> Rasma products</field>
+             <field name="category_id" ref="product_classification_category"/>
+         </record>
+         <!-- Rasma Rule -->
+          <record id="record_rule_rasma_group_product" model="ir.rule">
+            <field name="name"> rasma Group Product Rule</field>
+            <field name="model_id" ref="model_product_template"/>
+            <field name="domain_force">[('rasma', '=', True)]</field>
+            <field name="groups" eval="[(4, ref('product_classification_custom.group_Rasma'))]"/>
+        </record>
+          <record id="ra_product_group1" model="ir.model.access">
+            <field name="name">rasma Group Product Access</field>
+            <field name="model_id" ref="model_product_template"/>
+            <field name="group_id" ref="product_classification_custom.group_Rasma"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+        <!-- End Rasma Rule -->
+        <!-- Amazing Products -->
+          <record id="group_amazing" model="res.groups">
+            <field name="name"> Amazing products</field>
+             <field name="category_id" ref="product_classification_category"/>
+         </record>
+         <!-- Amazing -->
+         <record id="record_rule_amazing_group_product" model="ir.rule">
+            <field name="name"> Amazing Group Product Rule</field>
+            <field name="model_id" ref="model_product_template"/>
+            <field name="domain_force">[('amazing', '=', True)]</field>
+            <field name="groups" eval="[(4, ref('product_classification_custom.group_amazing'))]"/>
+        </record>
+          <record id="ama_product_group1" model="ir.model.access">
+            <field name="name">Amazing Group Product Access</field>
+            <field name="model_id" ref="model_product_template"/>
+            <field name="group_id" ref="product_classification_custom.group_amazing"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+         </record>
+        <!-- End Amazing -->
+        <!-- Perfuming Products -->
+        <record id="group_Perfuming" model="res.groups">
+            <field name="name"> Perfuming products</field>
+             <field name="category_id" ref="product_classification_category"/>
+         </record>
+         <!-- Perfuming -->
+          <record id="record_rule_Perfuming_group_product" model="ir.rule">
+            <field name="name"> Perfuming Group Product Rule</field>
+            <field name="model_id" ref="model_product_template"/>
+            <field name="domain_force">[('Perfuming', '=', True)]</field>
+            <field name="groups" eval="[(4, ref('product_classification_custom.group_Perfuming'))]"/>
+        </record>
+        <record id="Per_product_group1" model="ir.model.access">
+            <field name="name">Perfuming Group Product Access</field>
+            <field name="model_id" ref="model_product_template"/>
+            <field name="group_id" ref="product_classification_custom.group_Perfuming"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+         </record>
+        <!-- End Perfuming -->
+         <!-- It Products -->
+         <record id="group_it_products" model="res.groups">
+            <field name="name"> It products</field>
+             <field name="category_id" ref="product_classification_category"/>
+         </record>
+         <!-- It Record rules -->
+          <record id="record_rule_it_group_product" model="ir.rule">
+            <field name="name"> IT Group Product Rule</field>
+            <field name="model_id" ref="model_product_template"/>
+            <field name="domain_force">[('it_products', '=', True)]</field>
+            <field name="groups" eval="[(4, ref('product_classification_custom.group_it_products'))]"/>
+        </record>
+        <record id="it_product_group1" model="ir.model.access">
+            <field name="name">IT Group Product Access</field>
+            <field name="model_id" ref="model_product_template"/>
+            <field name="group_id" ref="product_classification_custom.group_it_products"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+         </record>
+        <!-- End IT -->
+         <!-- Projects Products -->
+         <record id="group_projects_products" model="res.groups">
+            <field name="name"> Projects products</field>
+             <field name="category_id" ref="product_classification_category"/>
+         </record>
+         <!-- Projects Record rules -->
+          <record id="record_rule_projects_group_product" model="ir.rule">
+            <field name="name"> Projects Group Product Rule</field>
+            <field name="model_id" ref="model_product_template"/>
+            <field name="domain_force">[('projects_products', '=', True)]</field>
+            <field name="groups" eval="[(4, ref('product_classification_custom.group_projects_products'))]"/>
+        </record>
+        <record id="projects_product_group1" model="ir.model.access">
+            <field name="name">Projects Group Product Access</field>
+            <field name="model_id" ref="model_product_template"/>
+            <field name="group_id" ref="product_classification_custom.group_projects_products"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+         </record>
+        <!-- End Projects -->
+         <!-- HR Products -->
+         <record id="group_hr_products" model="res.groups">
+            <field name="name"> HR products</field>
+             <field name="category_id" ref="product_classification_category"/>
+         </record>
+         <!-- HR Record rules -->
+          <record id="record_rule_hr_group_product" model="ir.rule">
+            <field name="name"> HR Group Product Rule</field>
+            <field name="model_id" ref="model_product_template"/>
+            <field name="domain_force">[('hr_products', '=', True)]</field>
+            <field name="groups" eval="[(4, ref('product_classification_custom.group_hr_products'))]"/>
+        </record>
+        <record id="projects_hr_group1" model="ir.model.access">
+            <field name="name">HR Group Product Access</field>
+            <field name="model_id" ref="model_product_template"/>
+            <field name="group_id" ref="product_classification_custom.group_hr_products"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+         </record>
+        <!-- End HR -->
+         <!-- WH Products -->
+         <record id="group_wh_products" model="res.groups">
+            <field name="name"> WH products</field>
+             <field name="category_id" ref="product_classification_category"/>
+         </record>
+         <!-- WH Record rules -->
+          <record id="record_rule_wh_group_product" model="ir.rule">
+            <field name="name"> WH Group Product Rule</field>
+            <field name="model_id" ref="model_product_template"/>
+            <field name="domain_force">[('wh_products', '=', True)]</field>
+            <field name="groups" eval="[(4, ref('product_classification_custom.group_wh_products'))]"/>
+        </record>
+        <record id="projects_WH_group1" model="ir.model.access">
+            <field name="name">WH Group Product Access</field>
+            <field name="model_id" ref="model_product_template"/>
+            <field name="group_id" ref="product_classification_custom.group_wh_products"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+         </record>
+        <!-- End WH -->
+         <!-- Marketing Products -->
+         <record id="group_marketing_products" model="res.groups">
+            <field name="name"> Marketing products</field>
+             <field name="category_id" ref="product_classification_category"/>
+         </record>
+         <!-- Marketing Record rules -->
+          <record id="record_rule_marketing_group_product" model="ir.rule">
+            <field name="name"> Marketing Group Product Rule</field>
+            <field name="model_id" ref="model_product_template"/>
+            <field name="domain_force">[('marketing_products', '=', True)]</field>
+            <field name="groups" eval="[(4, ref('product_classification_custom.group_marketing_products'))]"/>
+        </record>
+        <record id="projects_marketing_group1" model="ir.model.access">
+            <field name="name">Marketing Group Product Access</field>
+            <field name="model_id" ref="model_product_template"/>
+            <field name="group_id" ref="product_classification_custom.group_marketing_products"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+         </record>
+        <!-- End Marketing -->
+         <!-- Supply chain Products -->
+         <record id="group_supply_chain_products" model="res.groups">
+            <field name="name"> Supply Chain products</field>
+             <field name="category_id" ref="product_classification_category"/>
+         </record>
+         <!-- Supply Chain Record rules -->
+          <record id="record_rule_sc_group_product" model="ir.rule">
+            <field name="name"> SCM Group Product Rule</field>
+            <field name="model_id" ref="model_product_template"/>
+            <field name="domain_force">[('supply_chain_products', '=', True)]</field>
+            <field name="groups" eval="[(4, ref('product_classification_custom.group_supply_chain_products'))]"/>
+        </record>
+        <record id="projects_scm_group1" model="ir.model.access">
+            <field name="name">Supply Chain Group Product Access</field>
+            <field name="model_id" ref="model_product_template"/>
+            <field name="group_id" ref="product_classification_custom.group_supply_chain_products"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+         </record>
+        <!-- End Marketing -->
+        <!-- Other Products -->
+         <record id="group_Other" model="res.groups">
+            <field name="name"> Other products</field>
+             <field name="category_id" ref="product_classification_category"/>
+         </record>
+        <!-- Other Rule -->
+        <record id="record_rule_other_group_product" model="ir.rule">
+            <field name="name"> Other Group Product Rule</field>
+            <field name="model_id" ref="model_product_template"/>
+            <field name="domain_force">[('Other', '=', True)]</field>
+            <field name="groups" eval="[(4, ref('product_classification_custom.group_Other'))]"/>
+        </record>
+         <record id="other_product_group1" model="ir.model.access">
+            <field name="name">Other Group Product Access</field>
+            <field name="model_id" ref="model_product_template"/>
+            <field name="group_id" ref="product_classification_custom.group_Other"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+        <!-- End Other Rule -->
+    </data>
+</odoo>

@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_customer_cheque_user,مدفوعات العملاء - مستخدم,model_customer_cheque,base.group_user,1,1,1,0
+access_customer_cheque_manager,مدفوعات العملاء - مدير,model_customer_cheque,base.group_system,1,1,1,1
+access_customer_cheque_accountant,مدفوعات العملاء - محاسب,model_customer_cheque,account.group_account_user,1,1,1,0
+access_customer_cheque_account_manager,مدفوعات العملاء - مدير محاسبة,model_customer_cheque,account.group_account_manager,1,1,1,0
+access_refusal,سندات رفض الشيكات - مستخدم,model_refusal,base.group_user,1,1,1,0

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- <record id="group_purchase_requisition_inventory_manager" model="res.groups">
+            <field name="name">Material Purchase Requisition | Inventory Manager</field>
+            <field name="implied_ids" eval="[(4, ref('material_purchase_requisitions.group_purchase_requisition_user'))]"/>
+        </record> -->
+
+    
+    <!-- <record id="group_purchase_requisition_branch_supervisor" model="res.groups">
+            <field name="name">Material Purchase Requisition | Branch Supervisor</field>
+            <field name="implied_ids" eval="[(4, ref('material_purchase_requisitions.group_purchase_requisition_user'))]"/>
+        </record> -->
+
+    <record id="purchase_requisition_own_rule2" model="ir.rule">
+            <field name="name">Own and child employees Requisitions</field>
+            <field name="model_id" ref="material_purchase_requisitions.model_material_purchase_requisition"/>
+            <field name="domain_force">['|', '|', '|', '|', '|', ('employee_id', '=', user.employee_id.id), ('employee_id.requisition_first_approver', '=', user.employee_id.id),  ('employee_id.requisition_second_approver', '=', user.employee_id.id), ('dest_location_id.responsible_user_ids', 'in', user.ids), ('location_id.responsible_user_ids', 'in', user.ids), ('exhibit_name.requisition_first_approver', '=', user.employee_id.id)]</field>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+        
+
+        
+        <record id="purchase_requisition_all_rule" model="ir.rule">
+            <field name="name">Material Purcahse Requisitions All</field>
+            <field name="model_id" ref="material_purchase_requisitions.model_material_purchase_requisition"/>
+            <field name="domain_force">[(1,'=',1)]</field>
+            <field name="groups" eval="[(4, ref('stock.group_stock_manager'))]"/>
+        </record>
+        
+</odoo>

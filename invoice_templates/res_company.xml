@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="res_company_custom_inherit_form_view" model="ir.ui.view">
+            <field name="name">res_company_inherit.inherit_form_view</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="base.view_company_form"/>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <!-- <xpath expr="//field[@name='name']" position="after">
+                    <br />
+                    <field name="other_name" />
+                    <field name="other_name1" />
+                </xpath> -->
+                <field name="parent_id" position="before">
+                    <field name="show_area_filed"/>
+                    <field name="show_report_number"/>
+                    <field name="show_line_reference"/>
+                </field>
+                <xpath expr="//notebook" position="inside">
+                    <page string="Report Footer Configuration">
+                        <group>
+                            <field name="report_footer_text_english1"/>
+                        </group>
+                        <group>
+                            <field name="report_footer_text_arabic1"/>
+                        </group>
+                    </page>
+                </xpath>
+                <xpath expr="//notebook" position="inside">
+                    <page string="Report Header Configuration">
+                        <group>
+                            <field name="other_name" widget="html"/>
+                            <field name="other_name1" widget="html"/>
+                        </group>
+                    </page>
+                </xpath>
+                <field name="website" position="after">
+                    <field name="terms_conditons_invoise"/>
+                    <field name="terms_conditons" invisible="not terms_conditons_invoise"/>
+                </field>
+            </field>
+        </record>
+
+        <record id="account_invoice_inherit_form_view" model="ir.ui.view">
+            <field name="name">account_invoice_inherit.inherit_form_view</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='payment_reference']" position="after">
+                    <field name="bank_account_id"/>
+                    <field name="date_config"/>
+                    <field name="show_area_filed" invisible="1"/>
+                    <field name="show_line_reference" invisible="1"/>
+                    <field name="show_report_number" invisible="1"/>
+                </xpath>
+                <xpath expr="//notebook/page/field[@name='invoice_line_ids']/list/field[@name='name']" position="after">
+                    <field name="refr" groups="invoice_templates.group_view_line_fields"
+                    column_invisible="not parent.show_line_reference"
+                    />
+                    <field name="report_number" groups="invoice_templates.group_view_line_fields"
+                    column_invisible="not parent.show_report_number"/>
+                    <field name="area" groups="invoice_templates.group_view_line_fields"
+                           column_invisible="not parent.show_area_filed"
+                           />
+                </xpath>
+                <xpath expr="//notebook/page/field[@name='line_ids']/list/field[@name='name']" position="after">
+                    <field name="refr" invisible="1"/>
+                    <field name="report_number" invisible="1"/>
+                    <field name="area" invisible="1"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="res_partner_bank_inherit_form_view" model="ir.ui.view">
+            <field name="name">res_partner_bank_inherit.inherit_form_view</field>
+            <field name="model">res.partner.bank</field>
+            <field name="inherit_id" ref="base.view_partner_bank_form"/>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <field name="company_id" position="after">
+                    <field name="branch_name"/>
+                    <label for="street" string="Address"/>
+                    <div class="o_address_format">
+                        <field name="street" placeholder="Street..." class="o_address_street"/>
+                        <field name="street2" placeholder="Street 2..." class="o_address_street"/>
+                        <field name="city" placeholder="City" class="o_address_city"/>
+                        <field name="state_id" class="o_address_state" placeholder="State"/>
+                        <field name="zip" placeholder="ZIP" class="o_address_zip"/>
+                        <field name="country_id" placeholder="Country" class="o_address_country"/>
+                    </div>
+                    <field name="swift_code"/>
+                    <field name="iban_number"/>
+                    <field name="ifsc"/>
+                </field>
+            </field>
+        </record>
+
+    </data>
+</odoo>

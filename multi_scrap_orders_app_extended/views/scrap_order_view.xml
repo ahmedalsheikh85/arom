@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="multi_scrap_orders_app.menu_stock_scrap_orders" model="ir.ui.menu">
+            <field name="parent_id" eval="0"/>
+            <field name="web_icon">multi_scrap_orders_app_extended,static/description/icon.png</field>
+            <field name="name">Gifts and Scrap</field>
+            <field name="sequence">70</field>
+        </record>
+        <record model="ir.actions.server" id="action_view_confirm_user_scrap">
+            <field name="name">Sent to Department manager</field>
+            <field name="model_id" ref="model_stock_scrap_orders"/>
+            <field name="binding_model_id" ref="model_stock_scrap_orders"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="groups_id" eval="[(4, ref('group_user_stock_scrap_orders'))]"/>
+            <field name="code">
+                action = records.sent_to_direct_manager()
+            </field>
+        </record>
+
+        <record model="ir.actions.server" id="action_view_confirm_department_scrap">
+            <field name="name">Department manager Approval</field>
+            <field name="model_id" ref="model_stock_scrap_orders"/>
+            <field name="binding_model_id" ref="model_stock_scrap_orders"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="groups_id" eval="[(4, ref('group_dm_stock_scrap_orders'))]"/>
+            <field name="code">
+                action = records.direct_manager_approve()
+            </field>
+        </record>
+
+        <record model="ir.actions.server" id="action_view_confirm_apply_scrap">
+            <field name="name">Do Scrap</field>
+            <field name="model_id" ref="model_stock_scrap_orders"/>
+            <field name="binding_model_id" ref="model_stock_scrap_orders"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="groups_id" eval="[(4, ref('group_dm_stock_scrap_orders'))]"/>
+            <field name="code">
+                action = records.action_validate()
+            </field>
+        </record>
+
+        <record id="inherit_multi_scrap_orders_form_view" model="ir.ui.view">
+            <field name="name">inherit.multi.scrap.orders.form.view</field>
+            <field name="model">stock.scrap.orders</field>
+            <field name="inherit_id" ref="multi_scrap_orders_app.stock_scrap_orders_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='scrap_location_id']" position="after">
+                    <field name="allowed_location_ids" invisible="1" />
+                    <field name="s_location_id" groups="stock.group_stock_multi_locations" readonly="state in ('to_approve','done')" domain="[('id', 'in', allowed_location_ids), ('usage', '=', 'internal')]" options="{'no_open': True}"/>
+                    <field name="order_type" required="1" readonly="state in ('to_approve','done')" />
+                    <field name="department_manager_id" invisible="1" />
+                </xpath>
+                <xpath expr="//field[@name='scrap_location_id']" position="attributes">
+                    <attribute name="readonly">state in ('to_approve','done')</attribute>
+                    <attribute name="options">{'no_open': True}</attribute>
+                    <attribute name="domain">[('id', 'in', allowed_location_ids), ('scrap_location', '=', True)]</attribute>
+                </xpath>
+                <xpath expr="//field[@name='date_expected']" position="attributes">
+                    <attribute name="readonly">state in ('to_approve','done')</attribute>
+                </xpath>
+                
+                <xpath expr="//field[@name='scrap_line_ids']" position="attributes">
+                    <attribute name="context">{'default_location_id':s_location_id}</attribute>
+                    <attribute name="readonly">state in ('to_approve','done')</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='scrap_line_ids']/list/field[@name='location_id']" position="attributes">
+                    <attribute name="invisible">0</attribute>
+                    <attribute name="required">0</attribute>
+                </xpath>
+                <!-- Buttons -->
+                <xpath expr="//header" position="inside">
+                    <button name="sent_to_direct_manager" invisible="state != 'draft'" string="Sent To Direct Manager" type="object" class="oe_highlight" groups="multi_scrap_orders_app_extended.group_user_stock_scrap_orders"/>
+
+                    <button name="direct_manager_approve" invisible="state != 'department_manager_approve'" string="Sent To Manager" type="object" class="oe_highlight" groups="multi_scrap_orders_app_extended.group_dm_stock_scrap_orders"/>
+
+                    <button name="reset_to_draft" invisible="state == 'draft' or state == 'done'" string="Reset to draft" type="object"/>
+
+                </xpath>
+
+                <xpath expr="//header/button[@name='action_validate']" position="replace">
+                    <button name="action_validate" invisible="state != 'to_approve'" string="Validate Scrap Orders" type="object" class="oe_highlight" groups="multi_scrap_orders_app_extended.group_gsm_stock_scrap_orders"/>
+                </xpath>
+                <xpath expr="//sheet" position="after">
+                    <chatter/> 
+                </xpath>
+            </field>
+        </record>
+
+        <record id="stock_scrap_orders_tree_view" model="ir.ui.view">
+            <field name="name">stock.scrap.orders.tree.view</field>
+            <field name="model">stock.scrap.orders</field>
+            <field name="inherit_id" ref="multi_scrap_orders_app.stock_scrap_orders_tree_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='name']" position="after">
+                    <field name="origin" />
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_stock_scrap_orders_filter" model="ir.ui.view">
+            <field name="name">stock.scrap.orders.filter</field>
+            <field name="model">stock.scrap.orders</field>
+            <field name="inherit_id" ref="multi_scrap_orders_app.view_stock_scrap_orders_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//search" position="inside">
+                    <field name="origin" />
+                </xpath>
+            </field>
+        </record>
+
+        <menuitem action="multi_scrap_orders_app.action_stock_scrap_orders" 
+            name="Scrap Gift Orders"
+            parent="multi_scrap_orders_app.menu_stock_scrap_orders"
+            id="menu_stock_scrap_scrap_orders"
+            sequence="20"
+            groups="multi_scrap_orders_app.group_stock_scrap_orders"
+        />
+
+    </data>
+</odoo>

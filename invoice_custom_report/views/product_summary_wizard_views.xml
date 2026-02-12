@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_product_summary_wizard_form" model="ir.ui.view">
+        <field name="name">product.summary.wizard.form</field>
+        <field name="model">product.summary.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Product Sales Summary Report">
+                <sheet>
+                    <group>
+                        <group string="Date Range">
+                            <field name="date_from" required="1"/>
+                            <field name="date_to" required="1"/>
+                        </group>
+                        <group string="Filters">
+                            <field name="company_ids" widget="many2many_tags" 
+                                   placeholder="Select companies..." required="1"/>
+                            <field name="analytic_account_ids" widget="many2many_tags" 
+                                   placeholder="Select analytic accounts... Leave empty to include all"/>
+                            <field name="product_ids" widget="many2many_tags" 
+                               placeholder="Select products... Leave empty to include all"/>
+                        </group>
+                    </group>
+                    
+                    <div style="margin-top: 20px; padding: 15px; background: #e3f2fd; border-radius: 5px; border: 1px solid #2196f3;">
+                        <h4 style="color: #0d47a1; margin-bottom: 10px;">📊 Product Sales Summary Report</h4>
+                        <p style="margin: 0; color: #1565c0;">
+                            <strong>Features:</strong> Product grouping by Internal Reference • Total quantities • Average prices • Separate refund tracking • Analytic account filtering
+                        </p>
+                    </div>
+                </sheet>
+                <footer>
+                    <button name="action_export_excel" string="📈 Export Summary Report" type="object" class="btn-primary"
+                            title="Export product sales summary grouped by internal reference"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

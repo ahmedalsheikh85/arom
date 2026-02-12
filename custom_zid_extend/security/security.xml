@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="rule_sh_zid_config_company" model="ir.rule">
+        <field name="name">zid.config: company-based access</field>
+        <field name="model_id" ref="model_zid_config"/>
+        <field name="domain_force">['|', ('company_id', 'in', company_ids), ('company_id', '=', False)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="rule_sh_zid_queue_company" model="ir.rule">
+        <field name="name">sh.zid.queue: company-based access</field>
+        <field name="model_id" ref="model_sh_zid_queue"/>
+        <field name="domain_force">['|', ('company_id', 'in', company_ids), ('company_id', '=', False)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+</odoo>

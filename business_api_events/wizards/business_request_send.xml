@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<!DOCTYPE html>
+
+<odoo>
+
+    <record id="business_request_send_form" model="ir.ui.view">
+        <field name="name">business.request.send.form</field>
+        <field name="model">business.request.send</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="category"/>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="date_from"/>
+                        </group>
+                        <group>
+                            <field name="date_to"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="generate_request" widget="boolean_toggle"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_send" string="Send" type="object"
+                        class="btn-primary"/>
+                    <button string="Cancel" class="btn-default" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_business_send_request" model="ir.actions.act_window">
+        <field name="name">Send business events request</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">business.request.send</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="business_request_send_form"/>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

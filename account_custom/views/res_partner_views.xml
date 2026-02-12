@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_partner_form" model="ir.ui.view">
+        <field name="name">res.partner.view.form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="before">
+                <field name="white_black_list" />
+                <field name="credit_limit_type" invisible="not is_scenting_customer" />
+                <field name="credit_limit_amount"  invisible="not is_scenting_customer or not credit_limit_type == 'amount'" string="Credit Limit Amount"/>
+                <field name="credit_limit_amount"  invisible="not is_scenting_customer or not credit_limit_type == 'number_of_invoices'" string="Number of Unpaid Invoices"/>
+            </xpath>
+        </field>
+    </record>
+    
+
+</odoo>

@@ -1,0 +1,474 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* expense_distribution
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-10-12 14:48+0000\n"
+"PO-Revision-Date: 2025-10-12 14:48+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__message_needaction
+msgid "Action Needed"
+msgstr "الإجراء مطلوب"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "تمييز استثناء النشاط"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: expense_distribution
+#: model:ir.model,name:expense_distribution.model_account_analytic_account
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution_line__analytic_account_id
+msgid "Analytic Account"
+msgstr "الحساب التحليلي"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__analytic_account_id
+msgid "Analytic Account (Expense)"
+msgstr "الحساب التحليلي (للمصروف)"
+
+#. module: expense_distribution
+#: model_terms:ir.ui.view,arch_db:expense_distribution.view_expense_distribution_form
+msgid "Are you sure you want to delete this distribution?"
+msgstr "هل أنت متأكد من حذف هذا التوزيع؟"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_account_analytic_account__area_sqm
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution_line__area_sqm
+msgid "Area (sqm)"
+msgstr "المساحة (م²)"
+
+#. module: expense_distribution
+#: model:ir.model.fields,help:expense_distribution.field_account_analytic_account__area_sqm
+#: model:ir.model.fields,help:expense_distribution.field_expense_distribution_line__area_sqm
+msgid "Area used in square meters"
+msgstr "المساحة المستخدمة بالمتر المربع"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: expense_distribution
+#: model:ir.model.fields.selection,name:expense_distribution.selection__expense_distribution__distribution_method__area
+msgid "By Area"
+msgstr "حسب المساحة"
+
+#. module: expense_distribution
+#: model:ir.model.fields.selection,name:expense_distribution.selection__expense_distribution__distribution_method__employees
+msgid "By Number of Employees"
+msgstr "حسب عدد الموظفين"
+
+#. module: expense_distribution
+#: model:ir.model.fields.selection,name:expense_distribution.selection__expense_distribution__distribution_method__revenue
+msgid "By Revenue"
+msgstr "حسب الإيرادات"
+
+#. module: expense_distribution
+#: model_terms:ir.ui.view,arch_db:expense_distribution.view_expense_distribution_form
+msgid "Compute Distribution"
+msgstr "حساب التوزيع"
+
+#. module: expense_distribution
+#: model_terms:ir.ui.view,arch_db:expense_distribution.view_expense_distribution_form
+msgid "Compute Expense"
+msgstr "حساب المصروف"
+
+#. module: expense_distribution
+#: model_terms:ir.ui.view,arch_db:expense_distribution.view_expense_distribution_form
+msgid "Create Journal Entry"
+msgstr "إنشاء قيد محاسبي"
+
+#. module: expense_distribution
+#: model_terms:ir.actions.act_window,help:expense_distribution.action_expense_distribution
+msgid ""
+"Create a new expense distribution, then click \"Compute Expense\", followed "
+"by \"Compute Distribution\", and finally \"Create Journal Entry\"."
+msgstr "أنشئ توزيع مصروف جديد ثم اضغط \"حساب المصروف\" ثم \"حساب التوزيع\" ثم \"إنشاء قيد محاسبي\"."
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__create_uid
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution_line__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__create_date
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution_line__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: expense_distribution
+#: model_terms:ir.ui.view,arch_db:expense_distribution.view_expense_distribution_form
+msgid "Delete"
+msgstr "حذف"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__display_name
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution_line__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: expense_distribution
+#: model:ir.model.fields.selection,name:expense_distribution.selection__expense_distribution__state__distributed
+msgid "Distributed"
+msgstr "تم التوزيع"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution_line__distribution_id
+msgid "Distribution"
+msgstr "التوزيع"
+
+#. module: expense_distribution
+#: model:ir.model,name:expense_distribution.model_expense_distribution_line
+msgid "Distribution Line"
+msgstr "سطر التوزيع"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__distribution_lines
+#: model_terms:ir.ui.view,arch_db:expense_distribution.view_expense_distribution_form
+msgid "Distribution Lines"
+msgstr "سطور التوزيع"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__distribution_method
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution_line__distribution_method
+#: model_terms:ir.ui.view,arch_db:expense_distribution.view_expense_distribution_form
+msgid "Distribution Method"
+msgstr "طريقة التوزيع"
+
+#. module: expense_distribution
+#: model:ir.model.fields.selection,name:expense_distribution.selection__expense_distribution__state__draft
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: expense_distribution
+#: model:ir.model.fields.selection,name:expense_distribution.selection__expense_distribution__distribution_method__even
+msgid "Even Distribution"
+msgstr "توزيع متساوٍ"
+
+#. module: expense_distribution
+#: model_terms:ir.ui.view,arch_db:expense_distribution.view_expense_distribution_form
+msgid "Expense"
+msgstr "المصروف"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__expense_account_id
+msgid "Expense Account"
+msgstr "حساب المصروف"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__expense_amount
+msgid "Expense Amount"
+msgstr "قيمة المصروف"
+
+#. module: expense_distribution
+#: model:ir.model.fields.selection,name:expense_distribution.selection__expense_distribution__state__computed
+msgid "Expense Computed"
+msgstr "تم حساب المصروف"
+
+#. module: expense_distribution
+#: model:ir.actions.act_window,name:expense_distribution.action_expense_distribution
+#: model:ir.model,name:expense_distribution.model_expense_distribution
+#: model:ir.ui.menu,name:expense_distribution.menu_expense_distribution_root
+#: model_terms:ir.ui.view,arch_db:expense_distribution.view_expense_distribution_form
+msgid "Expense Distribution"
+msgstr "توزيع المصروفات"
+
+#. module: expense_distribution
+#. odoo-python
+#: code:addons/expense_distribution/models/expense_distribution.py:0
+msgid "Expense Distribution - %s"
+msgstr "توزيع المصروفات - %s"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_account_journal__is_expense_distribution_journal
+msgid "Expense Distribution Journal"
+msgstr "دفتر يومية توزيع المصروفات"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution_line__distribution_amount
+msgid "Expense Share"
+msgstr "حصة المصروف"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: expense_distribution
+#: model:ir.model.fields,help:expense_distribution.field_expense_distribution__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة Font Awesome مثل fa-tasks"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__date_from
+msgid "From Date"
+msgstr "من تاريخ"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__has_message
+msgid "Has Message"
+msgstr "يحتوي على رسالة"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__id
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution_line__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__activity_exception_icon
+msgid "Icon"
+msgstr "أيقونة"
+
+#. module: expense_distribution
+#: model:ir.model.fields,help:expense_distribution.field_expense_distribution__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة تشير إلى نشاط استثنائي."
+
+#. module: expense_distribution
+#: model:ir.model.fields,help:expense_distribution.field_expense_distribution__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا تم التحديد، فهذا يعني أن هناك رسائل جديدة تتطلب انتباهك."
+
+#. module: expense_distribution
+#: model:ir.model.fields,help:expense_distribution.field_expense_distribution__message_has_error
+#: model:ir.model.fields,help:expense_distribution.field_expense_distribution__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا تم التحديد، فهذا يعني أن بعض الرسائل بها خطأ في التسليم."
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: expense_distribution
+#: model:ir.model,name:expense_distribution.model_account_journal
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__journal_id
+msgid "Journal"
+msgstr "دفتر اليومية"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__move_id
+msgid "Journal Entry"
+msgstr "قيد محاسبي"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__write_uid
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution_line__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__write_date
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution_line__write_date
+msgid "Last Updated on"
+msgstr "تاريخ آخر تحديث"
+
+#. module: expense_distribution
+#: model:ir.model.fields.selection,name:expense_distribution.selection__expense_distribution__distribution_method__manual
+msgid "Manual"
+msgstr "يدوي"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "الموعد النهائي لنشاطي"
+
+#. module: expense_distribution
+#. odoo-python
+#: code:addons/expense_distribution/models/expense_distribution.py:0
+msgid "New"
+msgstr "جديد"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "حدث التقويم للنشاط التالي"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_account_analytic_account__employee_count
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution_line__employee_count
+msgid "Number of Employees"
+msgstr "عدد الموظفين"
+
+#. module: expense_distribution
+#: model:ir.model.fields,help:expense_distribution.field_account_analytic_account__employee_count
+#: model:ir.model.fields,help:expense_distribution.field_expense_distribution_line__employee_count
+msgid "Number of employees in this department"
+msgstr "عدد الموظفين في هذا القسم"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: expense_distribution
+#: model:ir.model.fields,help:expense_distribution.field_expense_distribution__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراءً"
+
+#. module: expense_distribution
+#: model:ir.model.fields,help:expense_distribution.field_expense_distribution__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي بها خطأ في التسليم"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution_line__distribution_percentage
+msgid "Percentage %"
+msgstr "النسبة المئوية %"
+
+#. module: expense_distribution
+#: model_terms:ir.ui.view,arch_db:expense_distribution.view_expense_distribution_form
+msgid "Period"
+msgstr "الفترة"
+
+#. module: expense_distribution
+#: model:ir.model.fields.selection,name:expense_distribution.selection__expense_distribution__state__posted
+msgid "Posted"
+msgstr "تم الترحيل"
+
+#. module: expense_distribution
+#: model_terms:ir.ui.view,arch_db:expense_distribution.view_expense_distribution_form
+msgid "Posting"
+msgstr "الترحيل"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__rating_ids
+msgid "Ratings"
+msgstr "التقييمات"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__name
+msgid "Reference"
+msgstr "المرجع"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution_line__revenue_amount
+msgid "Revenue"
+msgstr "الإيرادات"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__revenue_account_ids
+msgid "Revenue Accounts"
+msgstr "حسابات الإيرادات"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسالة النصية"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__state
+msgid "Status"
+msgstr "الحالة"
+
+#. module: expense_distribution
+#: model:ir.model.fields,help:expense_distribution.field_expense_distribution__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة بناءً على الأنشطة\n"
+"متأخر: تم تجاوز تاريخ الاستحقاق\n"
+"اليوم: تاريخ النشاط هو اليوم\n"
+"مخطط: أنشطة مستقبلية."
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__date_to
+msgid "To Date"
+msgstr "إلى تاريخ"
+
+#. module: expense_distribution
+#: model:ir.model.fields,help:expense_distribution.field_expense_distribution__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي في السجل."
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع"
+
+#. module: expense_distribution
+#: model:ir.model.fields,help:expense_distribution.field_expense_distribution__website_message_ids
+msgid "Website communication history"
+msgstr "سجل التواصل عبر الموقع"
+
+#. module: expense_distribution
+#: model:ir.model.fields,field_description:expense_distribution.field_product_product__is_expense_distribution_product
+#: model:ir.model.fields,field_description:expense_distribution.field_product_template__is_expense_distribution_product
+msgid "Expense Distribution Product"
+msgstr "منتج توزيع المصروفات"
+
+#. module: expense_distribution
+#: model:ir.model,name:expense_distribution.model_product_template
+#: model:ir.model.fields,field_description:expense_distribution.field_expense_distribution__product_id
+msgid "Product"
+msgstr "المنتج "

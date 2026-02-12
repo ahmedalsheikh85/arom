@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate="0">
+         <record model="ir.module.category" id="module_category_dep_approval">
+            <field name="name">Ddepartment approval</field>
+        </record>
+        <record id="groups_direct_manager_purchase_approval" model="res.groups">
+            <field name="name">Direct Manager Approval</field>
+            <field name="category_id" ref="module_category_dep_approval"/>
+        </record>
+        <record id="groups_department_purchase_approval" model="res.groups">
+            <field name="name">Department Manager Approval</field>
+            <field name="category_id" ref="module_category_dep_approval"/>
+            <field name="implied_ids" eval="[(4, ref('groups_direct_manager_purchase_approval'))]"/>
+        </record>
+        <record id="groups_manager_purchase_approval" model="res.groups">
+            <field name="name">Manager Approval</field>
+            <field name="category_id" ref="module_category_dep_approval"/>
+            <field name="implied_ids" eval="[(4, ref('groups_department_purchase_approval'))]"/>
+        </record>
+        <record id="groups_manager_purchase_delete" model="res.groups">
+            <field name="name">Delete purchase orders</field>
+            <field name="category_id" ref="module_category_dep_approval"/>
+        </record>
+            
+        <record id="purchase_order_access_rule" model="ir.rule">
+            <field name="name">purchase department User Rule</field>
+            <field name="model_id" ref="model_purchase_order"/>
+            <field name="domain_force">['|', ('user_id', '=', user.id), ('create_uid', '=', user.id)]</field>
+            <field name="groups"
+                eval="[(4, ref('purchase.group_purchase_user'))]"/>
+                    <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>         
+        </record>
+        <record id="stock_order_access_rule" model="ir.rule">
+            <field name="name">stock User Rule</field>
+            <field name="model_id" ref="stock.model_stock_picking"/>
+            <field name="domain_force">[(1,'=',1)]</field>
+            <field name="groups"
+                eval="[(4, ref('purchase.group_purchase_user')),(4, ref('stock.group_stock_user'))]"/>
+        </record>
+
+        <!-- Direct Manager addtion -->
+
+        <record id="purchase_order_direct_access_rule" model="ir.rule">
+            <field name="name">purchase Direct Manager Rule</field>
+            <field name="model_id" ref="model_purchase_order"/>
+            <field name="domain_force">[('current_emp_id.coach_id.user_id', '=', user.id)]</field>
+            <field name="groups"
+                eval="[(4, ref('purchase_approval.groups_direct_manager_purchase_approval'))]"/>
+                        <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>    
+        </record>
+
+        <record id="purchase_order_dep_access_rule" model="ir.rule">
+            <field name="name">purchase department Manager Rule</field>
+            <field name="model_id" ref="model_purchase_order"/>
+            <field name="domain_force">[('department_id.manager_id.user_id', '=', user.id)]</field>
+            <field name="groups"
+                eval="[(4, ref('purchase_approval.groups_department_purchase_approval'))]"/>
+                        <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+            <record id="purchase_order_rule" model="ir.rule">
+            <field name="name">purchase Manager Rule</field>
+            <field name="model_id" ref="model_purchase_order"/>
+            <field name="domain_force">[(1,'=',1)]</field>
+            <field name="groups"
+                eval="[(4, ref('purchase.group_purchase_manager')),(4, ref('groups_manager_purchase_approval'))]"/>
+                <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record> 
+
+        <!--  <record id="purchase_order_rule_no_delete" model="ir.rule">
+            <field name="name">purchase order NO delete</field>
+            <field ref="purchase.model_purchase_order" name="model_id"/>
+            <field name="groups" eval="[(4, ref('purchase.group_purchase_manager')),(4, ref('groups_manager_purchase_approval'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+
+        </record> -->
+        <record id="purchase_order_rule_delete" model="ir.rule">
+            <field name="name">purchase order delete</field>
+            <field ref="purchase.model_purchase_order" name="model_id"/>
+            <field name="groups" eval="[(4, ref('groups_manager_purchase_delete'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        
+    </data>
+</odoo>

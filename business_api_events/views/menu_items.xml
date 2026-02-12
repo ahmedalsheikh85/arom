@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<odoo>
+
+    <menuitem id="business_events_root" 
+              name="Business events"
+              web_icon="business_api_events,static/description/icon.png"
+              groups="base.group_system"/>
+
+        <menuitem id="snapchat_request" name="Snapchat Request"
+                action="action_snapchat_request" 
+                parent="business_events_root"
+                sequence="10"/>
+
+        <menuitem id="tiktok_request" name="TikTok Request"
+                action="action_tiktok_request" 
+                parent="business_events_root"
+                sequence="20"/>
+
+        <menuitem id="business_request_send" 
+                name="Send Manual Requests"
+                action="action_business_send_request" 
+                parent="business_events_root"
+                sequence="30"/>
+
+        <menuitem id="snapchat_setting" name="Settings"
+                action="action_snapchat_api_config_settings" 
+                parent="business_events_root"
+                sequence="40"/>
+
+</odoo>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="email_template_cheque_reminder" model="mail.template">
+        <field name="name">Cheque Collection Reminder</field>
+        <field name="email_from">${(user.email or '')|safe}</field>
+        <field name="subject">Reminder: Cheque due for collection - ${object.name}</field>
+        <!-- ✅ استخدام model_customer_cheque بدلاً من base.model_customer_cheque -->
+        <field name="model_id" ref="model_customer_cheque"/>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html"><![CDATA[
+            <p>Dear ${object.partner_id.name},</p>
+            <p>This is a reminder that cheque <strong>${object.name}</strong> for amount <strong>${object.amount}</strong> is due on <strong>${object.cheque_date}</strong>.</p>
+            <p>Please ensure funds are available or contact us if there is an issue.</p>
+            <p>Regards,<br/>${user.name}</p>
+        ]]></field>
+    </record>
+</odoo>

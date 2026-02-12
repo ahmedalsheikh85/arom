@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_close_date_group,access_close_date_group,model_res_partner,partner_close_date.group_close_date,1,1,1,1
+access_close_date_group_account,access_close_date_group_account,model_account_account,partner_close_date.group_close_date,1,1,1,1

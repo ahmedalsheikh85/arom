@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="inheited_stock_quant_search_view" model="ir.ui.view">
+        <field name="name">inheited.stock.quant.search.view</field>
+        <field name="model">stock.quant</field>
+        <field name="inherit_id" ref="stock.quant_search_view"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='inventory_date']" position="after">
+                <field name="state"/>
+                <field name="user_approved"/>
+                <field name="direct_manager_approved"/>
+            </xpath>
+            <xpath expr="//filter[@name='my_count']" position="after">
+                <filter name="direct_manager_approval" string="Direct Manger Approval" domain="[('state', '=', 'direct_manager_approval')]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.actions.server" id="action_view_inventory_tree_custom"> 
+        <field name="name">Inventory</field>
+        <field name="model_id" ref="model_stock_quant"/>
+        <field name="path">physical-inventory-counting</field>
+        <field name="state">code</field>
+        <field name="groups_id" eval="[(4, ref('stock.group_stock_user'))]"/>
+        <field name="code">
+            action = model.action_view_inventory_custom()
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="custom_view_stock_quant_tree_inventory_editable">
+        <field name="name">custom.stock.quant.inventory.tree.editable</field>
+        <field name="model">stock.quant</field>
+        <field name="arch" type="xml">
+            <list default_order="location_id, inventory_date, product_id, package_id, lot_id, owner_id" decoration-warning='is_outdated' editable="bottom" create="1" edit="1" import="1" js_class="inventory_report_list" sample="1" export_xlsx="1">
+                <field name="can_edit_inventory" column_invisible="1" />
+                <field name="create_date" column_invisible="True"/>
+                <field name="write_date" column_invisible="True"/>
+                <field name="id" column_invisible="True"/>
+                <field name="is_outdated" column_invisible="True"/>
+                <field name="sn_duplicated" column_invisible="True"/>
+                <field name="tracking" column_invisible="True"/>
+                <field name="inventory_quantity_set2" column_invisible="True"/>
+                <field name="company_id" column_invisible="True"/>
+                <field name="location_id" domain="[('usage', 'in', ['internal', 'transit'])]" column_invisible="context.get('hide_location', False)" readonly="id" options="{'no_create': True}"/>
+                <field name="storage_category_id" groups="stock.group_stock_storage_categories" column_invisible="context.get('hide_location', False)" options="{'no_create': True}" optional="hidden"/>
+                <field name="cyclic_inventory_frequency" column_invisible="context.get('hide_location', False)" options="{'no_create': True}" optional="hidden"/>
+                <field name="product_id" readonly="context.get('single_product', False) or id or not can_edit_inventory" force_save="1" options="{'no_create': True}"/>
+                <field name="product_categ_id" optional="hide"/>
+                <field name="lot_id" groups="stock.group_production_lot"
+                    column_invisible="context.get('hide_lot', False)"
+                    readonly="tracking not in ['serial', 'lot'] or (id and (lot_id or quantity != 0)) or not can_edit_inventory"
+                    context="{'default_product_id': product_id, 'default_company_id': company_id}"
+                    decoration-warning="sn_duplicated"
+                    force_save="1"/>
+                <field name="package_id" groups="stock.group_tracking_lot" readonly="id or not can_edit_inventory"/>
+                <field name="product_uom_id" groups="uom.group_uom" string="UoM"/>
+                <!-- <field name="inventory_quantity" /> -->
+                <field name="counted_qty_1" groups="base.group_user" readonly="state in ['direct_manager_approval','to_applied'] or not can_edit_inventory"  widget="counted_quantity_widget2"/>
+                <field name="differece_qty_1" string="Difference" groups="custom_stock_adjustment.show_room_manager_group" decoration-muted="differece_qty_1 == 0" decoration-danger="differece_qty_1 &lt; 0" decoration-success="differece_qty_1 &gt; 0" decoration-bf="differece_qty_1 != 0" invisible="not inventory_quantity_set2"/>
+                <field name="inventory_date" optional="show" readonly="not can_edit_inventory"/>
+                <field name="user_id" readonly="1" string="User" optional="show"/>
+                <field name="direct_manager_user_id" readonly="1" optional="hide"/>
+                <field name='company_id' groups="base.group_multi_company" optional="hide"/>
+                <field name="lot_properties" optional="hide"/>
+                <button name="action_clear_inventory_quantity" type="object" string="Clear" class="btn text-warning" icon="fa-times" invisible="not inventory_quantity_set or not user_approved"/>
+                <field name="user_approved" optional="hide"/>
+                <button name="action_user_confirm" type="object" string="User Confirm" class="btn btn-primary" invisible="not inventory_quantity_set2 or state != 'draft' and user_approved==True or not can_edit_inventory"/>
+                <button name="action_direct_manager_confirm" type="object" string="Manager Confirm" groups="custom_stock_adjustment.show_room_manager_group" class="btn btn-primary" invisible="not user_approved or direct_manager_approved or not can_edit_inventory"/>
+                <field name="direct_manager_approved" optional="hide"/>
+                <field name="state" widget="badge" readonly="1"
+                               decoration-info="state == 'draft'" decoration-success="state == 'applied'"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.actions.server" id="action_view_inventory_user_counting_confirm">
+        <field name="name">User Counting confirm</field>
+        <field name="model_id" ref="model_stock_quant"/>
+        <field name="binding_model_id" ref="model_stock_quant"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="groups_id" eval="[(4, ref('stock.group_stock_user'))]"/>
+        <field name="code">
+            action = records.action_user_confirm()
+        </field>
+    </record>
+    <record model="ir.actions.server" id="action_view_inventory_manager_counting_confirm"> <!-- Menu + python -->
+        <field name="name">Manager Counting confirm</field>
+        <field name="model_id" ref="model_stock_quant"/>
+        <field name="binding_model_id" ref="custom_stock_adjustment.model_stock_quant"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="groups_id" eval="[(4, ref('custom_stock_adjustment.show_room_manager_group'))]"/>
+        <field name="code">
+            action = records.action_direct_manager_confirm()
+        </field>
+    </record>
+
+    <record id="inherit_view_stock_quant_tree_inventory_editable" model="ir.ui.view">
+        <field name="name">inherited.view.stock.quant.tree.inventory.editable</field>
+        <field name="model">stock.quant</field>
+        <field name="inherit_id" ref="stock.view_stock_quant_tree_inventory_editable"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='lot_properties']" position="after">
+                <field name="force_date" invisible="not direct_manager_user_id"/>
+                <field name="state" readonly="1" widget="badge"
+                               decoration-info="state == 'draft'" decoration-success="state == 'applied'"/>
+            </xpath>
+            <xpath expr="//button[@name='action_apply_inventory']" position="attributes">
+                <attribute name="invisible">state != 'to_applied'</attribute >
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_stock_quant_tree_inventory_editable_inherited" model="ir.ui.view">
+        <field name="name">view.stock.quant.tree.inventory.editable.inherited</field>
+        <field name="model">stock.quant</field>
+        <field name="inherit_id" ref="stock.view_stock_quant_tree_inventory_editable"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="custom_stock_adjustment.update_force_quantity_wizard_action" groups="stock.group_stock_manager" type="action" string="Force Backdated"/>
+            </xpath>
+        </field>
+    </record>
+    <menuitem
+        id="custom_adjustment_main_menu"
+        name="Stock Counting"
+        web_icon="custom_stock_adjustment,static/description/icon.png"
+        sequence="80"/>
+    <menuitem
+        id="custom_adjustment_child_menu"
+        name="Counting"
+        action="action_view_inventory_tree_custom"
+        parent="custom_adjustment_main_menu"
+        sequence="10"/>
+</odoo>

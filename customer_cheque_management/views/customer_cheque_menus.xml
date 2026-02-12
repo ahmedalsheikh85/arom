@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_customer_payments" name="Collection Management" action="action_customer_cheque" sequence="1" groups="group_cheque_management_first_collector,group_cheque_management_collector,group_cheque_management_auditor,group_cheque_management_final_collector"
+    web_icon="customer_cheque_management,static/description/icon.png"
+    />
+</odoo>

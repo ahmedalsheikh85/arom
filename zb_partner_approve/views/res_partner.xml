@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data>
+
+        <!-- Form view -->
+        <record id="partner_view_form_inherit_zb_partner_approve" model="ir.ui.view">
+            <field name="name">res.partner.form.zb</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+				<xpath expr="//sheet" position="before">
+					<header>
+						<!-- Send to first approval -->
+						<button name="action_send_to_first_approval"
+						        string="Send to First Approval"
+						        type="object"
+						        class="btn-primary"
+						        groups="base.group_user"
+						        invisible="state != 'draft'"/>
+
+						<!-- First approval button -->
+						<button name="action_first_approve"
+						        string="First Approve"
+						        type="object"
+						        class="btn-primary"
+						        groups="zb_partner_approve.group_contact_first_approval"
+						        invisible="state != 'first_approval'"/>
+
+						<!-- Second approval button -->
+						<button name="action_second_approve"
+						        string="Second Approve"
+						        type="object"
+						        class="btn-primary"
+						        groups="zb_partner_approve.group_contact_second_approval"
+						        invisible="state != 'second_approval'"/>
+
+						<button name="action_final_approve"
+						        string="Final Approve"
+						        type="object"
+						        class="btn-primary"
+						        groups="zb_partner_approve.group_verify_partner"
+						        invisible="state != 'final_approval'"/>
+						
+						<!-- Reset to draft button -->
+						<button name="action_reset_to_draft"
+						        string="Reset to Draft"
+						        type="object"
+						        class="btn-secondary"
+						        groups="zb_partner_approve.group_reset_to_draft"
+						        invisible="state != 'approved'"/>
+
+						<field name="state" widget="statusbar" statusbar_visible="draft,first_approval,second_approval,final_approval,approved"/>
+					</header>
+				</xpath>
+           	</field>
+		</record>
+		
+		<!-- Tree view -->
+		<record id="partner_view_tree_inherit_zb_partner_approve" model="ir.ui.view">
+            <field name="name">res.partner.tree.zb.partner</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_tree"/>
+            <field name="arch" type="xml">
+				<xpath expr="//field[@name='category_id']" position="after">
+					<field name="state" widget="badge"
+					       decoration-danger="state == 'draft'"
+					       decoration-warning="state == 'first_approval'"
+					       decoration-info="state == 'second_approval'"
+					       decoration-success="state == 'approved'"
+					       optional="show"/>
+				</xpath>
+           </field>
+       	</record>
+
+		<!-- Batch: Send to First Approval -->
+		<record id="action_partner_send_first_all" model="ir.actions.server">
+			<field name="name">Send to First Approval</field>
+			<field name="type">ir.actions.server</field>
+			<field name="model_id" ref="model_res_partner"/>
+			<field name="binding_model_id" ref="model_res_partner"/>
+			<field name="state">code</field>
+			<field name="code">records.action_send_to_first_approval()</field>
+			<field name="binding_view_types">list</field>
+			<field name="groups_id" eval="[(4, ref('base.group_user'))]"/>
+		</record>
+
+		<!-- Batch: First Approval -->
+		<record id="action_partner_first_approve_all" model="ir.actions.server">
+			<field name="name">First Approve</field>
+			<field name="type">ir.actions.server</field>
+			<field name="model_id" ref="model_res_partner"/>
+			<field name="binding_model_id" ref="model_res_partner"/>
+			<field name="state">code</field>
+			<field name="code">records.action_first_approve()</field>
+			<field name="binding_view_types">list</field>
+			<field name="groups_id" eval="[(4, ref('zb_partner_approve.group_contact_first_approval'))]"/>
+		</record>
+
+		<!-- Batch: Second Approval -->
+		<record id="action_partner_second_approve_all" model="ir.actions.server">
+			<field name="name">Second Approve</field>
+			<field name="type">ir.actions.server</field>
+			<field name="model_id" ref="model_res_partner"/>
+			<field name="binding_model_id" ref="model_res_partner"/>
+			<field name="state">code</field>
+			<field name="code">records.action_second_approve()</field>
+			<field name="binding_view_types">list</field>
+			<field name="groups_id" eval="[(4, ref('zb_partner_approve.group_contact_second_approval'))]"/>
+		</record>
+
+   	</data>
+</odoo>

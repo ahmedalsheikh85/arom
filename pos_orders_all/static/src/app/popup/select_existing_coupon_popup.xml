@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+	<t t-name="pos_orders_all.SelectExistingCouponPopup" owl="1">
+		<Dialog title.translate="Apply Coupon/Gift Voucher Code">
+            <main class="body modal-body">
+                <div class="main_div_pos_session">
+                    <p style="color: #875a7b;font-size: 1.5rem;">Enter Your Coupon Code Here</p>
+					<input id ="existing_coupon_code" type="text" class="input-field" name="code" t-ref="input" t-model="state.inputValue"></input>
+               </div>
+            </main>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary btn-lg lh-lg o-default-button" t-on-click="confirm">Apply</button>
+                <button class="btn btn-secondary btn-lg lh-lg o-default-button" t-on-click="close">Discard</button>
+            </t>
+        </Dialog>
+	</t>
+</templates>

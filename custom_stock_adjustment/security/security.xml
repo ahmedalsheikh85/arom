@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <record model="res.groups" id="stock.group_stock_user">
+           <field name="name">Show Room User</field>
+           <field name="category_id" ref="base.module_category_inventory_inventory"/>
+    </record>
+    <record model="res.groups" id="show_room_manager_group">
+           <field name="name">Direct Manager User</field>
+           <field name="category_id" ref="base.module_category_inventory_inventory"/>
+           <field name="implied_ids" eval="[(4, ref('stock.group_stock_user'))]"/>
+    </record>
+    <record model="res.groups" id="stock.group_stock_manager">
+           <field name="implied_ids" eval="[(4, ref('custom_stock_adjustment.show_room_manager_group'))]"/>
+    </record>
+
+</odoo>

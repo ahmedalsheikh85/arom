@@ -1,0 +1,30 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_stock_location_admin,Stock Location Admin Access,stock.model_stock_location,stocks_access_rules_custom.group_stock_location_admin,1,1,1,0
+access_stock_location_user,Stock Location User Access,stock.model_stock_location,group_stock_location_user,1,1,0,0
+
+access_stock_picking_type_admin,Stock Picking Type admin Access,stock.model_stock_picking_type,stocks_access_rules_custom.group_stock_location_admin,1,1,1,0
+access_stock_picking_type_user,Stock Picking Type user Access,stock.model_stock_picking_type,group_stock_location_user,1,1,0,0
+
+access_stock_picking_admin,Stock Picking Admin Access,stock.model_stock_picking,stocks_access_rules_custom.group_stock_location_admin,1,1,1,0
+access_stock_picking_user,Stock Picking User Access,stock.model_stock_picking,group_stock_location_user,1,1,0,0
+
+access_stock_stock_move_admin,Stock stock move Admin Access,stock.model_stock_move,stocks_access_rules_custom.group_stock_location_admin,1,1,1,0
+access_stock_stock_move_user,Stock stock move User Access,stock.model_stock_move,group_stock_location_user,1,1,1,0
+
+access_stock_stock_move_line_admin,Stock stock move line Admin Access,stock.model_stock_move_line,stocks_access_rules_custom.group_stock_location_admin,1,1,1,0
+access_stock_stock_move_line_user,Stock stock move line User Access,stock.model_stock_move_line,group_stock_location_user,1,1,1,0
+
+access_stock_product_templete_admin,Stock Product templete Admin Access,stock.model_product_template,stocks_access_rules_custom.group_stock_location_admin,1,1,1,1
+access_stock_product_templete_user,Stock Product templete User Access,stock.model_product_template,group_stock_location_user,1,1,1,0
+
+access_stock_product_admin,Stock Product Admin Access,stock.model_product_product,stocks_access_rules_custom.group_stock_location_admin,1,1,1,1
+access_stock_product_user,Stock Product User Access,stock.model_product_product,group_stock_location_user,1,1,1,0
+
+
+
+
+
+
+
+

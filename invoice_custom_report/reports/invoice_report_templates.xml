@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- القالب القديم (يبقى كما هو) -->
+    <template id="report_invoice_pdf">
+        <!-- المحتوى الحالي يبقى كما هو -->
+    </template>
+
+    <!-- 🔥 القالب الجديد لـ SQL Reports -->
+    <template id="report_invoice_sql_pdf">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <div class="page" style="font-family: Arial, sans-serif; padding: 20px;">
+                    <h2 style="text-align: center; color: #2c3e50;">SQL Invoice Report (Optimized)</h2>
+                    
+                    <div style="margin-bottom: 20px; background: #e8f5e8; padding: 15px; border-radius: 5px; border: 1px solid #4caf50;">
+                        <p><strong>Company:</strong> <span t-esc="doc.company_name"/></p>
+                        <p><strong>Date From:</strong> <span t-esc="doc.date_from or 'All'"/></p>
+                        <p><strong>Date To:</strong> <span t-esc="doc.date_to or 'All'"/></p>
+                        <p><strong>Generated in:</strong> <span t-esc="doc.execution_time"/></p>
+                        <p><strong>Total Records:</strong> <span t-esc="doc.total_lines"/></p>
+                    </div>
+                    
+                    <table class="table table-bordered" style="width: 100%; border-collapse: collapse; font-size: 12px;">
+                        <thead style="background-color: #4caf50; color: white;">
+                            <tr>
+                                <th style="padding: 8px; border: 1px solid #dee2e6;">Date</th>
+                                <th style="padding: 8px; border: 1px solid #dee2e6;">Invoice</th>
+                                <th style="padding: 8px; border: 1px solid #dee2e6;">Ref</th>
+                                <th style="padding: 8px; border: 1px solid #dee2e6;">Product</th>
+                                <th style="padding: 8px; border: 1px solid #dee2e6;">Qty</th>
+                                <th style="padding: 8px; border: 1px solid #dee2e6;">Unit Price</th>
+                                <th style="padding: 8px; border: 1px solid #dee2e6;">Subtotal (With Tax)</th>
+                                <th style="padding: 8px; border: 1px solid #dee2e6;">Subtotal (No Tax)</th>
+                                <th style="padding: 8px; border: 1px solid #dee2e6;">Analytic</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="doc.lines" t-as="line">
+                                <tr>
+                                    <td style="padding: 6px; border: 1px solid #dee2e6;" t-esc="line.invoice_date"/>
+                                    <td style="padding: 6px; border: 1px solid #dee2e6;" t-esc="line.invoice_number"/>
+                                    <td style="padding: 6px; border: 1px solid #dee2e6;" t-esc="line.internal_reference"/>
+                                    <td style="padding: 6px; border: 1px solid #dee2e6;">
+                                        <span t-esc="line.product_name"/>
+                                        <t t-if="line.get('kit_product_name')">
+                                            <br/>
+                                            <small style="color: #666;">Kit: <span t-esc="line.kit_product_name"/></small>
+                                        </t>
+                                    </td>
+                                    <td style="padding: 6px; border: 1px solid #dee2e6; text-align: right;" t-esc="line.quantity"/>
+                                    <td style="padding: 6px; border: 1px solid #dee2e6; text-align: right;" t-esc="'%.2f' % line.price_unit_without_tax"/>
+                                    <td style="padding: 6px; border: 1px solid #dee2e6; text-align: right;" t-esc="'%.2f' % line.price_subtotal"/>
+                                    <td style="padding: 6px; border: 1px solid #dee2e6; text-align: right;" t-esc="'%.2f' % line.price_subtotal_without_tax"/>
+                                    <td style="padding: 6px; border: 1px solid #dee2e6;" t-esc="line.analytic_account_name"/>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,615 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* invoice_templates
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 15.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-01-02 15:53+0000\n"
+"PO-Revision-Date: 2023-01-02 15:53+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: invoice_templates
+#: model:ir.model.fields,field_description:invoice_templates.field_res_company__report_footer_text_english1
+msgid " English Line 1"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid ""
+"<span style=\"direction: rtl;\">الاجمالي (شامل ضريبة القيمة المضافة)</span>\n"
+"                                        <br/>\n"
+"                                        <span style=\"direction: ltr!important;\">Item Subtotal (Including VAT)</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<span>Account Id</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<span>Account Name</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<span>Bank Name</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<span>Branch/Address</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<span>City</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<span>Client Name</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<span>Client VAT</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<span>Country</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<span>Currency</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<span>District</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<span>Email</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<span>IBAN Number</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<span>PO Reference</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<span>Phone</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<span>Postal Code</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<span>Street</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<span>Swift Code</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<span>اسم البنك</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<span>اسم الحساب</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<span>اسم العميل</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<span>البريد الالكتروني</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<span>البلد</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<span>التلفون</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<span>الحي</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<span>الرقم الضريبي</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid ""
+"<span>الرقم الضريبي</span>\n"
+"                                                        <br/>\n"
+"                                                        <span>Tax Number</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<span>الرمز البريدي</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<span>الشارع</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<span>العملة</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<span>الفرع/العنوان</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<span>المدينة</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid ""
+"<span>تاريخ التوريد</span>\n"
+"                                                        <br/>\n"
+"                                                        <span>Date of Supply</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid ""
+"<span>تاريخ الفاتورة</span>\n"
+"                                                        <br/>\n"
+"                                                        <span>Invoice Date</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<span>رقم الايبان</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<span>رقم الحساب</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid ""
+"<span>رقم الفاتورة</span>\n"
+"                                                        <br/>\n"
+"                                                        <span>Invoice Number</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<span>رقم امر الشراء</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<span>كود البنك</span>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<strong>Discount</strong>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<strong>Total (Excluding VAT)</strong>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<strong>Total Amount Due</strong>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<strong>Total Taxable Amount (Excluding VAT)</strong>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<strong>Total VAT</strong>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<strong>اجمالي الخصومات</strong>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<strong>اجمالي المبلغ المستحق</strong>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<strong>اجمالي ضريبة القيمة المضافة</strong>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "<strong>الاجمالي (غير شامل ضريبة القيمة المضافة)</strong>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid ""
+"<strong>الاجمالي الخاضع للضريبة (غير شامل ضريبة القمية المضافة)</strong>"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.res_partner_bank_inherit_form_view
+msgid "Address"
+msgstr ""
+
+#. module: invoice_templates
+#: model:ir.model.fields,field_description:invoice_templates.field_account_move_line__area
+msgid "Area"
+msgstr "المساحة"
+
+#. module: invoice_templates
+#: model:ir.model.fields,field_description:invoice_templates.field_account_bank_statement_line__bank_account_id
+#: model:ir.model.fields,field_description:invoice_templates.field_account_move__bank_account_id
+#: model:ir.model.fields,field_description:invoice_templates.field_account_payment__bank_account_id
+msgid "Bank Account"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "Bank Account Details"
+msgstr ""
+
+#. module: invoice_templates
+#: model:ir.model,name:invoice_templates.model_res_partner_bank
+msgid "Bank Accounts"
+msgstr "الحسابات البنكية"
+
+#. module: invoice_templates
+#: model:ir.model.fields,field_description:invoice_templates.field_account_setup_bank_manual_config__branch_name
+#: model:ir.model.fields,field_description:invoice_templates.field_res_partner_bank__branch_name
+msgid "Branch Name"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid ""
+"Cancelled Tax Invoice - فاتورة ضريبية\n"
+"                                    ملغاه"
+msgstr ""
+
+#. module: invoice_templates
+#: model:ir.model.fields,field_description:invoice_templates.field_account_setup_bank_manual_config__city
+#: model:ir.model.fields,field_description:invoice_templates.field_res_partner_bank__city
+#: model_terms:ir.ui.view,arch_db:invoice_templates.res_partner_bank_inherit_form_view
+msgid "City"
+msgstr ""
+
+#. module: invoice_templates
+#: model:ir.model,name:invoice_templates.model_res_company
+msgid "Companies"
+msgstr "الشركات "
+
+#. module: invoice_templates
+#: model:ir.model.fields,field_description:invoice_templates.field_account_bank_statement_line__confirmation_datetime
+#: model:ir.model.fields,field_description:invoice_templates.field_account_move__confirmation_datetime
+#: model:ir.model.fields,field_description:invoice_templates.field_account_payment__confirmation_datetime
+msgid "Confirmation Date"
+msgstr ""
+
+#. module: invoice_templates
+#: model:ir.model.fields,field_description:invoice_templates.field_account_setup_bank_manual_config__country_id
+#: model:ir.model.fields,field_description:invoice_templates.field_res_partner_bank__country_id
+#: model_terms:ir.ui.view,arch_db:invoice_templates.res_partner_bank_inherit_form_view
+msgid "Country"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid ""
+"Draft Refund Tax Invoice - مسودة مرتجع\n"
+"                                    فاتورة ضريبية"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "Draft Tax Invoice - مسودة فاتورة ضريبية"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid ""
+"Draft Vendor Refund Tax Invoice - مسودة\n"
+"                                    مرتجع مورد فاتورة ضريبية"
+msgstr ""
+
+#. module: invoice_templates
+#: model:ir.model.fields,field_description:invoice_templates.field_res_company__other_name
+msgid "First Invoice Header Line"
+msgstr ""
+
+#. module: invoice_templates
+#: model:ir.model.fields,field_description:invoice_templates.field_account_setup_bank_manual_config__iban_number
+#: model:ir.model.fields,field_description:invoice_templates.field_res_partner_bank__iban_number
+msgid "IBAN Number"
+msgstr ""
+
+#. module: invoice_templates
+#: model:ir.model.fields,field_description:invoice_templates.field_account_setup_bank_manual_config__ifsc
+#: model:ir.model.fields,field_description:invoice_templates.field_res_partner_bank__ifsc
+msgid "IFSC"
+msgstr ""
+
+#. module: invoice_templates
+#: model:res.groups,name:invoice_templates.group_view_line_fields
+msgid "Invoice line fields"
+msgstr ""
+
+#. module: invoice_templates
+#: model:ir.model,name:invoice_templates.model_account_move
+msgid "Journal Entry"
+msgstr "قيد اليومية"
+
+#. module: invoice_templates
+#: model:ir.model,name:invoice_templates.model_account_move_line
+msgid "Journal Item"
+msgstr "عنصر اليومية"
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.invoice_templates_layout
+msgid "Logo"
+msgstr ""
+
+#. module: invoice_templates
+#: model:ir.model.fields,field_description:invoice_templates.field_account_bank_statement_line__date_config
+#: model:ir.model.fields,field_description:invoice_templates.field_account_move__date_config
+#: model:ir.model.fields,field_description:invoice_templates.field_account_payment__date_config
+msgid "Payment date"
+msgstr ""
+
+#. module: invoice_templates
+#: model:ir.model.fields,field_description:invoice_templates.field_account_bank_statement_line__qr_code_base64
+#: model:ir.model.fields,field_description:invoice_templates.field_account_move__qr_code_base64
+#: model:ir.model.fields,field_description:invoice_templates.field_account_payment__qr_code_base64
+msgid "QR Code"
+msgstr ""
+
+#. module: invoice_templates
+#: model:ir.model.fields,field_description:invoice_templates.field_account_move_line__refr
+msgid "Reference"
+msgstr "رقم المرجعي"
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid ""
+"Refund Tax Invoice - مرتجع فاتورة\n"
+"                                    ضريبية"
+msgstr ""
+
+#. module: invoice_templates
+#: model:ir.model.fields,field_description:invoice_templates.field_res_company__report_footer_text_arabic1
+msgid "Report  Arabic Line 1"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.res_company_custom_inherit_form_view
+msgid "Report Footer Configuration"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.res_company_custom_inherit_form_view
+msgid "Report Header Configuration"
+msgstr ""
+
+#. module: invoice_templates
+#: model:ir.model.fields,field_description:invoice_templates.field_account_move_line__report_number
+msgid "Report Number"
+msgstr "رقم التقرير"
+
+#. module: invoice_templates
+#: model:ir.model.fields,field_description:invoice_templates.field_res_company__other_name1
+msgid "Second Invoice Header Line"
+msgstr ""
+
+#. module: invoice_templates
+#: model:ir.model.fields,field_description:invoice_templates.field_account_bank_statement_line__show_area_filed
+#: model:ir.model.fields,field_description:invoice_templates.field_account_move__show_area_filed
+#: model:ir.model.fields,field_description:invoice_templates.field_account_payment__show_area_filed
+#: model:ir.model.fields,field_description:invoice_templates.field_res_company__show_area_filed
+msgid "Show area filed in invoice"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid ""
+"Simplified Tax Invoice - فاتورة ضريبية\n"
+"                                    مبسطة"
+msgstr ""
+
+#. module: invoice_templates
+#: model:ir.model.fields,field_description:invoice_templates.field_account_setup_bank_manual_config__state_id
+#: model:ir.model.fields,field_description:invoice_templates.field_res_partner_bank__state_id
+#: model_terms:ir.ui.view,arch_db:invoice_templates.res_partner_bank_inherit_form_view
+msgid "State"
+msgstr ""
+
+#. module: invoice_templates
+#: model:ir.model.fields,field_description:invoice_templates.field_account_setup_bank_manual_config__street
+#: model:ir.model.fields,field_description:invoice_templates.field_res_partner_bank__street
+msgid "Street"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.res_partner_bank_inherit_form_view
+msgid "Street 2..."
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.res_partner_bank_inherit_form_view
+msgid "Street..."
+msgstr ""
+
+#. module: invoice_templates
+#: model:ir.model.fields,field_description:invoice_templates.field_account_setup_bank_manual_config__street2
+#: model:ir.model.fields,field_description:invoice_templates.field_res_partner_bank__street2
+msgid "Street2"
+msgstr ""
+
+#. module: invoice_templates
+#: model:ir.model.fields,field_description:invoice_templates.field_account_setup_bank_manual_config__swift_code
+#: model:ir.model.fields,field_description:invoice_templates.field_res_partner_bank__swift_code
+msgid "Swift Code"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "Tax Invoice - فاتورة ضريبية"
+msgstr ""
+
+#. module: invoice_templates
+#: model:ir.model.fields,field_description:invoice_templates.field_res_company__terms_conditons_invoise
+msgid "Terms & conditions in customer invoice"
+msgstr ""
+
+#. module: invoice_templates
+#: model:ir.model.fields,field_description:invoice_templates.field_res_company__terms_conditons
+msgid "Text"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid ""
+"Vendor Refund Tax Invoice - مرتجع مورد\n"
+"                                    فاتورة ضريبية"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.res_partner_bank_inherit_form_view
+msgid "ZIP"
+msgstr ""
+
+#. module: invoice_templates
+#: model:ir.model.fields,field_description:invoice_templates.field_account_setup_bank_manual_config__zip
+#: model:ir.model.fields,field_description:invoice_templates.field_res_partner_bank__zip
+msgid "Zip"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid ""
+"الخصم\n"
+"                                        <br/>\n"
+"                                        Discount"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid ""
+"الكمية\n"
+"                                        <br/>\n"
+"                                        Quantity"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid ""
+"المرجع\n"
+"                                        <br/>\n"
+"                                        Refrence"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid ""
+"المساحة\n"
+"                                        <br/>\n"
+"                                        Area"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid ""
+"الوصف\n"
+"                                        <br/>\n"
+"                                        Description"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid "تفاصيل الحساب البنكي"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid ""
+"رقم التقرير\n"
+"                                        <br/>\n"
+"                                        Report Number"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid ""
+"سعر الوحدة\n"
+"                                        <br/>\n"
+"                                        Unit Price"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid ""
+"مبلغ الضريبة\n"
+"                                        <br/>\n"
+"                                        Tax Amount"
+msgstr ""
+
+#. module: invoice_templates
+#: model_terms:ir.ui.view,arch_db:invoice_templates.odoo_std_report_invoice_document
+msgid ""
+"نسبة الضريبة\n"
+"                                        <br/>\n"
+"                                        Tax Rate"
+msgstr ""

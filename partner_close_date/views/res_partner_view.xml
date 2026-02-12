@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="view_partner_form" model="ir.ui.view">
+            <field name="name">res.partner.form.inherit.close.date</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                 <xpath expr="//page[@name='internal_notes']" position='after'>
+                     <page name="clos_date" string="Partner Close Date">
+                         <group>
+                            <field name="close_date" groups="partner_close_date.group_close_date"/>
+                         </group>
+                        </page>
+                 </xpath>
+            </field>
+        </record>
+         <record id="view_account_form" model="ir.ui.view">
+            <field name="name">account.account.form.inherit.close.date</field>
+            <field name="model">account.account</field>
+            <field name="inherit_id" ref="account.view_account_form"/>
+            <field name="arch" type="xml">
+                <sheet position="inside">
+                    <group>
+                        <field name="close_date" groups="partner_close_date.group_close_date"/>
+                    </group>
+                </sheet>
+            </field>
+        </record>
+    </data>
+</odoo>

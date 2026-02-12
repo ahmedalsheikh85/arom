@@ -1,0 +1,10 @@
+Version 18.0.0.1 - (06/12/2024)
+	- Fix the Fixed discount is not apply properly due to odoo's latest release.
+
+Version 18.0.0.2 - (27/12/2024)
+	- Fix the traceback for the create coupon receipt screen.
+	- Refactor the coupon applied code to properly apply the coupon value and set the partner.
+	- Fix the traceback for the 'X' button on search orders field at sale order screen. 
+
+Version 18.0.0.3 - (06/01/2024)
+	- Fixed issue for invoice calculation.

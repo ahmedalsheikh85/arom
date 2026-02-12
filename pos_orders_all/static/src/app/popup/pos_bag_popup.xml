@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="pos_orders_all.PosBagPopup">
+        <Dialog title.translate="List of Bag Charge">
+        
+            <main class="body modal-body">
+                
+                <div style="width: 80% !important;" class='product bag-category' t-foreach="props.products" 
+                    t-as="item" 
+                    t-key ="item.id" t-att-data-product-id="item.id" t-on-click="click_on_bag_product">
+                   <div class="product-img" style="width: 100%;height: 100%;">
+                        <img t-attf-src="/web/image/product.product/{{item.id}}/image_128" alt="Product image" />
+                          <span class="price-tag">
+                            <t t-out="env.utils.formatCurrency(item.lst_price,'Product Price')"/>
+                         </span>
+                        <div class="product-name">
+                            <t t-out="item.display_name"/>
+                        </div>
+                   </div>
+
+               </div>
+                    
+            </main>
+            <t t-set-slot="footer">
+                <button class="btn btn-secondary btn-lg lh-lg o-default-button" t-on-click="close">Discard</button>
+            </t>
+        </Dialog>
+    </t>
+    
+</templates>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- التقرير الأصلي -->
+    <record id="action_invoice_custom_report" model="ir.actions.act_window">
+        <field name="name">Invoices Custom Report - Excel</field>
+        <field name="res_model">invoice.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- التقرير الثاني -->
+    <record id="action_product_summary_report" model="ir.actions.act_window">
+        <field name="name">Product Sales Summary Report</field>
+        <field name="res_model">product.summary.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- التقرير الجديد -->
+    <record id="action_unified_sales_report" model="ir.actions.act_window">
+        <field name="name">Unified Product Sales Report</field>
+        <field name="res_model">unified.sales.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem 
+        id="menu_invoice_custom_report" 
+        name="Invoices Custom Report - Excel" 
+        parent="account.menu_finance_reports"
+        action="action_invoice_custom_report"
+        sequence="10"/>
+        
+    <menuitem 
+        id="menu_product_summary_report" 
+        name="Product Sales Summary Report" 
+        parent="account.menu_finance_reports"
+        action="action_product_summary_report"
+        sequence="11"/>
+        
+    <menuitem 
+        id="menu_unified_sales_report" 
+        name="Unified Product Sales Report" 
+        parent="account.menu_finance_reports"
+        action="action_unified_sales_report"
+        sequence="12"/>
+</odoo>

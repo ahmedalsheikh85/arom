@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_account_analytic_account_form" model="ir.ui.view">
+        <field name="name">view_account_analytic_account_form</field>
+        <field name="model">account.analytic.account</field>
+        <field name="inherit_id" ref="analytic.view_account_analytic_account_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='code']" position="after">
+                <field name="brand_id"/>
+                <field name="sector_id"/>
+                <field name="parent_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- action for brand + sector + parent -->
+    <record id="action_account_analytic_brand" model="ir.actions.act_window">
+        <field name="name">Brands</field>
+        <field name="res_model">account.analytic.brand</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Define and manage analytic brands.
+            </p>
+        </field>
+    </record>
+    <record id="action_account_analytic_sector" model="ir.actions.act_window">
+        <field name="name">Sectors</field>
+        <field name="res_model">account.analytic.sector</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Define and manage analytic sectors.
+            </p>
+        </field>
+    </record>
+    <record id="action_account_analytic_parent" model="ir.actions.act_window">
+        <field name="name">Parents</field>
+        <field name="res_model">account.analytic.parent</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Define and manage analytic parents.
+            </p>
+        </field>
+    </record>
+
+    <!-- menu item for brand + sector + parent -->
+    <menuitem id="menu_account_analytic_brand" name="Analytic Account Brands" parent="account.menu_account_config" action="action_account_analytic_brand"/>
+    <menuitem id="menu_account_analytic_sector" name="Analytic Account Sectors" parent="account.menu_account_config" action="action_account_analytic_sector"/>
+    <menuitem id="menu_account_analytic_parent" name="Analytic Account Parents" parent="account.menu_account_config" action="action_account_analytic_parent"/>
+
+</odoo>

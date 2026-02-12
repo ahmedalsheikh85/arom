@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="material_purchase_requisition_form_inherit" model="ir.ui.view">
+        <field name="name">material_purchase_requisition_form_inherit</field>
+        <field name="model">material.purchase.requisition</field>
+        <field name="inherit_id"
+            ref="material_purchase_requisitions.material_purchase_requisition_form_view" />
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='manager_approve']" position="attributes">
+                <attribute name="groups"></attribute>
+                <attribute name="invisible">not is_manager or state != 'dept_confirm'</attribute>
+            </xpath>
+            <xpath expr="//button[@name='user_approve']" position="attributes">
+                <attribute name="groups"></attribute>
+                <attribute name="invisible">not is_second_manager or state != 'ir_approve'</attribute>
+            </xpath>
+            <xpath expr="//button[@name='request_stock']" position="attributes">
+                <attribute name="groups"></attribute>
+                <attribute name="invisible">not is_second_manager or state != 'approve'</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_received']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+            <xpath expr="//button[@name='reset_draft']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+            <xpath expr="//field[@name='custom_picking_type_id']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+            <xpath expr="//field[@name='employee_id']" position="attributes">
+                <attribute name="options">{'no_create': True}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='department_id']" position="attributes">
+                <attribute name="readonly">True</attribute>
+                <attribute name="options">{'no_open': True}</attribute>
+                <attribute name="force_save">True</attribute>
+            </xpath>
+            <xpath expr="//field[@name='delivery_picking_id']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+            <xpath expr="//field[@name='location_id']" position="attributes">
+                <attribute name="options">{"no_open": True, "no_create": True}</attribute>
+                <attribute name="domain">[('id', 'in', allowed_location_ids)]</attribute>
+            </xpath>
+            <xpath expr="//field[@name='analytic_account_id']" position="after">
+                <field name="exhibit_name" options="{'no_create': True}" />
+            </xpath>
+
+            <xpath expr="//field[@name='requisiton_responsible_id']" position="after">
+                <field name="vehicle_id" readonly="state != 'draft'" />
+                <field name="driver_id" />
+            </xpath>
+
+            <xpath expr="//field[@name='dest_location_id']" position="attributes">
+                <attribute name="options">{"no_open": True, "no_create": True}</attribute>
+                <attribute name="domain">[('id', 'in', allowed_location_ids)]</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='delivery_picking_id']" position="after">
+                <field name="is_manager" invisible="1"/>
+                <field name="is_second_manager" invisible="1"/>
+                <field name="allowed_location_ids" invisible="1" />
+                <field name="first_picking_type_id" readonly="1" force_save="1" options="{'no_open': True}" />
+                <field name="second_picking_type_id" readonly="1" force_save="1" options="{'no_open': True}" />
+            </xpath>
+
+            <xpath expr="//field[@name='requisition_line_ids']/list/field[@name='qty']"
+                position="after">
+                <field name="available_qty" optional="show" />
+                <field name="delivered_qty" optional="show" />
+                <field name="second_delivered_qty" optional="show" />
+            </xpath>
+            <xpath expr="//notebook/page[3]" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

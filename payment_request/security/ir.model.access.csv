@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_payment_request_user,payment.request.user,model_payment_request,payment_request.groups_payment_user_approval,1,1,1,0
+access_payment_request_department,payment.request.department,model_payment_request,payment_request.groups_payment_department_approval,1,1,0,0
+access_payment_request_auditor,payment.request.auditor,model_payment_request,payment_request.groups_auditor_payment_approval,1,1,0,0
+access_payment_request_bank,payment.request.bank,model_payment_request,payment_request.groups_bank_payment_approval,1,1,0,0
+access_payment_request_manager,payment.request.manager,model_payment_request,payment_request.groups_manager_payment_approval,1,1,1,1
+access_payment_request_account,payment.request.account,model_payment_request,account.group_account_user,1,1,1,1
+access_payment_request_account_manager,payment.request.account.manager,model_payment_request,account.group_account_manager,1,1,1,1

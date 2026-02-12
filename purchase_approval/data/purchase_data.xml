@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+                <!-- Sequences for purchase.order -->
+        <record id="other_seq_purchase_order" model="ir.sequence">
+            <field name="name">Other Purchase Order</field>
+            <field name="code">other.purchase.order</field>
+            <field name="prefix">Oth</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+                <!-- Sequences for purchase.order -->
+        <record id="other_seq_purchase_order_employee" model="ir.sequence">
+            <field name="name">Other Purchase Order employee</field>
+            <field name="code">other.purchase.order.employee</field>
+            <field name="prefix">EXP</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+    </data>
+</odoo>

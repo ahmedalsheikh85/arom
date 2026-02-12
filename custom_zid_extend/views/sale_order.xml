@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+        <record id="view_order_form_inherit_custom_tab" model="ir.ui.view">
+            <field name="name">sales.order.form.inherit.custom.tab</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <field name="sale_order_template_id" position="after">
+                    <field name="workflow_id" invisible="not is_boolean" />
+                    <field name="is_boolean" invisible="1" />
+                </field>
+                <xpath expr="//group[@name='order_details']" position="inside">
+                    <field name="order_creation_date" />
+                </xpath>
+                <!-- Add a new tab to the notebook -->
+                <xpath expr="//notebook" position="inside">
+                    <page string="Zid information">
+                        <group>
+                            <group name="custom_info" string="customers info">
+                                 <field name="client_order_ref" />
+                              </group>
+                            <group name="payment_info" string="payments info">
+                                 <field name="zid_payment_method" />
+                                 <field name="payment_status" />
+                             </group>
+                        </group>
+                        <group>
+                            <group name="shipping_info" string="shipping info">
+                                 <field name="shipping_method_name" />
+                                 <field name="shipping_company_tracking" />
+                                 <field name="shipping_full_address" />
+                                 <field name="shipping_country_name" />
+                                 <field name="shipping_city_name" />
+                                 <field name="shipping_district" />
+                                 <field name="zid_config_id"/>
+                            </group>
+                            <group name="general_info" string="general info">
+                                 <field name="store_name" />
+                                 <field name="source" />
+                                 <field name="coupon" />
+                                 <field name="order_status" />
+                                 <field name="order_currency" />
+                                 <field name="qitaf_value" />
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+                <xpath expr="//field[@name='order_line']/list/field[@name='discount']" position="after">
+                    <field name="fixed_discount_amount"/>
+                </xpath>
+            </field>
+        </record>
+        <record id="inherited_tree_sale_order_view" model="ir.ui.view">
+            <field name="name">inherited.tree.sale.order.view</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.sale_order_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="zid_id" />
+                </xpath>
+            </field>
+        </record>
+
+        <record id="inherited_search_sale_order_view" model="ir.ui.view">
+            <field name="name">inherited.search.sale.order.view</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.sale_order_view_search_inherit_quotation"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='campaign_id']" position="after">
+                    <field name="zid_id"/>
+                </xpath>
+            </field>
+        </record>
+</odoo>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_bulk_sales_order_confirm" model="ir.actions.server">
+        <field name="name">Bulk Sales Order Confirm</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_view_types">form,list</field>
+        <field name="state">code</field>
+        <field name="code">
+            for rec in records:
+            rec.bulk_sales_order_approve()
+        </field>
+    </record>
+
+    <record id="action_bulk_sale_order_transfer_validate" model="ir.actions.server">
+        <field name="name">Bulk Sales Order Transfer Validate</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_view_types">form,list</field>
+        <field name="state">code</field>
+        <field name="code">
+            for rec in records:
+            rec.bulk_sales_order_transfer_validate()
+        </field>
+    </record>
+        <record id="view_sale_order_invoice_wizard_form" model="ir.ui.view">
+        <field name="name">sale.order.invoice.wizard.form</field>
+        <field name="model">sale.order.invoice.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Generate Customer Invoices">
+                <footer>
+                    <button string="Generate Multi Invoices" type="object" name="generate_invoices_bulk" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sale_order_invoice_wizard" model="ir.actions.act_window">
+            <field name="name">Generate Bulk Invoices</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">sale.order.invoice.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <!-- TODO: check if we need this -->
+            <field name="binding_model_id" ref="sale.model_sale_order" />
+            <field name="binding_view_types">list</field>
+        </record>
+
+    
+
+
+
+
+
+
+<!--    <record id="view_order_tree_inherit" model="ir.ui.view">-->
+<!--    <field name="name">sale.order.tree.inherit</field>-->
+<!--    <field name="model">sale.order</field>-->
+<!--    <field name="inherit_id" ref="sale.view_order_tree"/>-->
+<!--    <field name="arch" type="xml">-->
+<!--        <data>-->
+<!--            <xpath expr="//tree" position="inside">-->
+<!--                <button name="%(action_sale_order_invoice_wizard)d" string="Generate Invoices" type="action" class="btn-primary"/>-->
+<!--            </xpath>-->
+<!--        </data>-->
+<!--    </field>-->
+<!--</record>-->
+</odoo>

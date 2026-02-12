@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+        <data>
+            <!-- whatsapp.history tree view -->
+            <!-- <record id="whatsapp_history_view_tree" model="ir.ui.view">
+                <field name="name">whatsapp.history.view.list</field>
+                <field name="model">whatsapp.history</field>
+                <field name="arch" type="xml">
+                   <list decoration-success="success == True" decoration-danger="success == False" create="false" edit="false" delete="false">
+                    <field name="base_id" groups="base.group_no_one"/>
+                    <field name="date" width="150"/>
+                    <field name="recipient" width="120"/>
+                    <field name="message" width="200"/>
+                    <field name="response" optional="show" width="300"/>
+                    <field name="success" invisible="1"/>
+                </list>
+                </field>
+            </record> -->
+        </data>
+</odoo>

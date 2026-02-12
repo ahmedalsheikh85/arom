@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_cashier_change_wizard,access_cashier_change_wizard,model_cashier_change_wizard,group_change_order_cashier,1,1,1,1

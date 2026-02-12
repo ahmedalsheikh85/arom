@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <record id="module_category_contact_approval" model="ir.module.category">
+            <field name="name">Contact Approval</field>
+            <field name="description">Groups related to the contact approval workflow</field>
+            <field name="sequence">10</field>
+        </record>
+
+        <record id="group_contact_first_approval" model="res.groups">
+            <field name="name">Contact First Approval</field>
+            <field name="category_id" ref="module_category_contact_approval"/>
+        </record>
+
+        <record id="group_contact_second_approval" model="res.groups">
+            <field name="name">Contact Second Approval</field>
+            <field name="category_id" ref="module_category_contact_approval"/>
+        </record>
+
+        <record id="group_verify_partner" model="res.groups">
+            <field name="name">Contact Final Approval</field>
+            <field name="category_id" ref="module_category_contact_approval"/>
+        </record>
+
+        <record id="group_reset_to_draft" model="res.groups">
+            <field name="name">Can Reset to Draft</field>
+            <field name="category_id" ref="module_category_contact_approval"/>
+        </record>
+
+    </data>
+</odoo>

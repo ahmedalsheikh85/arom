@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+	<t t-name="pos_orders_all.AfterCreateCouponPopup" owl="1">
+		<Dialog title.translate="Confirmation">
+			<main class="modal-body">
+				<div class="main_div_pos_session" style="font-family: 'Lato-Reg';color: #875a7b;font-size: 1.5rem;text-align: center;">
+					<p>Gift coupon is created successfully.</p>
+				</div>
+			</main>
+			<t t-set-slot="footer">
+				<button type="button" class="btn btn-primary" t-on-click="cancel">Close</button>
+				<button type="button" class="btn btn-primary" t-on-click="print_gift_coupon">Print</button>
+			</t>
+		</Dialog>
+	</t>
+</templates>

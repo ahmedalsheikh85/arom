@@ -1,0 +1,135 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* aromatic_contacts
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-03-03 06:02+0000\n"
+"PO-Revision-Date: 2025-03-03 06:02+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: aromatic_contacts
+#: model_terms:ir.ui.view,arch_db:aromatic_contacts.view_partner_form
+msgid "), you cannot create customers with the same phone number."
+msgstr ""
+
+#. module: aromatic_contacts
+#: model_terms:ir.ui.view,arch_db:aromatic_contacts.view_partner_form
+msgid "A partner with the same phone number already exists ("
+msgstr ""
+
+#. module: aromatic_contacts
+#: model:ir.model.fields,help:aromatic_contacts.field_res_country_state__name
+msgid ""
+"Administrative divisions of a country. E.g. Fed. State, Departement, Canton"
+msgstr "التقسيم الإداري للدولة. مثال: ولايات فيدرالية، أقسام، أقاليم"
+
+#. module: aromatic_contacts
+#: model:ir.model.fields,field_description:aromatic_contacts.field_res_partner__collect_representative_id
+#: model:ir.model.fields,field_description:aromatic_contacts.field_res_users__collect_representative_id
+msgid "Collect Representative"
+msgstr "مسؤول التحصيل"
+
+#. module: aromatic_contacts
+#: model:ir.model,name:aromatic_contacts.model_res_partner
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#. module: aromatic_contacts
+#: model:ir.model,name:aromatic_contacts.model_res_country_state
+msgid "Country state"
+msgstr "الولاية "
+
+#. module: aromatic_contacts
+#: model:ir.actions.act_window,name:aromatic_contacts.action_scenting_customers
+msgid "Customers"
+msgstr ""
+
+#. module: aromatic_contacts
+#: model:ir.model,name:aromatic_contacts.model_hr_employee
+msgid "Employee"
+msgstr "موظف"
+
+#. module: aromatic_contacts
+#: model:ir.model.fields,field_description:aromatic_contacts.field_res_partner__is_scenting_customer
+#: model:ir.model.fields,field_description:aromatic_contacts.field_res_users__is_scenting_customer
+msgid "Is Scenting Customer"
+msgstr ""
+
+#. module: aromatic_contacts
+#: model_terms:ir.actions.act_window,help:aromatic_contacts.action_scenting_customers
+msgid "No Customers Found!"
+msgstr ""
+
+#. module: aromatic_contacts
+#: model:ir.model.fields,field_description:aromatic_contacts.field_res_partner__same_phone_partner_id
+#: model:ir.model.fields,field_description:aromatic_contacts.field_res_users__same_phone_partner_id
+msgid "Partner with same Phone"
+msgstr ""
+
+#. module: aromatic_contacts
+#. odoo-python
+#: code:addons/aromatic_contacts/models/res_partner.py:0
+msgid "Phone numbers should be unique."
+msgstr ""
+
+#. module: aromatic_contacts
+#: model_terms:ir.ui.view,arch_db:aromatic_contacts.aromatic_view_partner_property_form
+msgid "Representative"
+msgstr "مندوب مبيعات"
+
+#. module: aromatic_contacts
+#: model:ir.model.fields,field_description:aromatic_contacts.field_res_partner__sale_representative_id
+#: model:ir.model.fields,field_description:aromatic_contacts.field_res_users__sale_representative_id
+msgid "Sale Representative"
+msgstr "مندوب مبيعات"
+
+#. module: aromatic_contacts
+#: model:ir.model.fields,field_description:aromatic_contacts.field_res_partner__service_representative_id
+#: model:ir.model.fields,field_description:aromatic_contacts.field_res_users__service_representative_id
+msgid "Service Representative"
+msgstr "مسؤول الخدمة"
+
+#. module: aromatic_contacts
+#. odoo-python
+#: code:addons/aromatic_contacts/models/hr_employee.py:0
+msgid "Some employee already have a work contact"
+msgstr ""
+
+#. module: aromatic_contacts
+#: model:ir.model.fields,field_description:aromatic_contacts.field_res_country_state__name
+msgid "State Name"
+msgstr "اسم الولاية"
+
+#. module: aromatic_contacts
+#. odoo-python
+#: code:addons/aromatic_contacts/models/res_partner.py:0
+msgid "The phone number should be with the format: +%sXXXXXXXXX."
+msgstr ""
+
+#. module: aromatic_contacts
+#. odoo-python
+#: code:addons/aromatic_contacts/models/res_partner.py:0
+msgid "VAT number should be 15 digits long."
+msgstr ""
+
+#. module: aromatic_contacts
+#. odoo-python
+#: code:addons/aromatic_contacts/models/res_partner.py:0
+msgid "VAT number should be unique."
+msgstr ""
+
+#. module: aromatic_contacts
+#. odoo-python
+#: code:addons/aromatic_contacts/models/res_partner.py:0
+msgid ""
+"You cannot change the country of a customer when the customer type is "
+"\"Company\"."
+msgstr ""

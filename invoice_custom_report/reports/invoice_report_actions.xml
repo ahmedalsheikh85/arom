@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="report_invoice_pdf" model="ir.actions.report">
+        <field name="name">Invoice Custom Report</field>
+        <field name="model">invoice.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">invoice_custom_report.report_invoice_pdf</field>
+        <field name="print_report_name">'Invoice_Report_%s' % (object.date_from or 'All')</field>
+        <field name="binding_model_id" ref="model_invoice_report_wizard"/>
+    </record>
+</odoo>

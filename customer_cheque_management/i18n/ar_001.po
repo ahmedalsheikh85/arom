@@ -1,0 +1,918 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* customer_cheque_management
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-11-01 11:15+0000\n"
+"PO-Revision-Date: 2025-11-01 11:15+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: customer_cheque_management
+#. odoo-python
+#: code:addons/customer_cheque_management/wizard/refusal.py:0
+msgid "%s %s قد ارتد. يرجى المتابعة مع العميل."
+msgstr ""
+
+#. module: customer_cheque_management
+#. odoo-python
+#: code:addons/customer_cheque_management/models/customer_cheque.py:0
+msgid "%s إيداع - %s"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.actions.report,print_report_name:customer_cheque_management.action_report_action_name
+msgid "'%s' % object.name"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:mail.template,body_html:customer_cheque_management.email_template_cheque_reminder
+msgid ""
+"<p>Dear ${object.partner_id.name},</p>\n"
+"            <p>This is a reminder that cheque <strong>${object.name}</strong> for amount <strong>${object.amount}</strong> is due on <strong>${object.cheque_date}</strong>.</p>\n"
+"            <p>Please ensure funds are available or contact us if there is an issue.</p>\n"
+"            <p>Regards,<br/>${user.name}</p>\n"
+"        "
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__accountant_id
+msgid "Accountant"
+msgstr "المحاسب"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__amount
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__number_to_words
+msgid "Amount in Words"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.report_cash_cheque_receipt
+msgid "Amount:"
+msgstr "المبلغ"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.view_customer_cheque_form
+msgid "Audit"
+msgstr "تدقيق"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__audit_date
+msgid "Audit Date"
+msgstr "تاريخ التدقيق"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields.selection,name:customer_cheque_management.selection__customer_cheque__state__audited
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.view_customer_cheque_search
+msgid "Audited"
+msgstr "تم التدقيق"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__auditor_id
+#: model:res.groups,name:customer_cheque_management.group_cheque_management_auditor
+msgid "Auditor"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields.selection,name:customer_cheque_management.selection__customer_cheque__payment_type__transfer
+msgid "Bank Transfer"
+msgstr "تحويل بنكي"
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.report_cash_cheque_receipt
+msgid "Being for:"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.view_customer_cheque_form
+msgid "Bounce"
+msgstr "إرجاع"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__bounce_date
+msgid "Bounce Date"
+msgstr "تاريخ الإرجاع"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields.selection,name:customer_cheque_management.selection__customer_cheque__state__bounced
+msgid "Bounced"
+msgstr "تم الإرجاع"
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.refusal_view_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields.selection,name:customer_cheque_management.selection__customer_cheque__payment_type__cash
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.view_customer_cheque_search
+msgid "Cash"
+msgstr "نقدي"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields.selection,name:customer_cheque_management.selection__customer_cheque__payment_type__cheque
+msgid "Cheque"
+msgstr "شيك"
+
+#. module: customer_cheque_management
+#: model:mail.template,name:customer_cheque_management.email_template_cheque_reminder
+msgid "Cheque Collection Reminder"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.actions.server,name:customer_cheque_management.ir_cron_cheque_reminder_ir_actions_server
+msgid "Cheque Collection Reminders"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.module.category,name:customer_cheque_management.category_cheque_management
+msgid "Cheque Management"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.view_customer_cheque_search
+msgid "Cheques"
+msgstr "شيكات"
+
+#. module: customer_cheque_management
+#: model_terms:ir.actions.act_window,help:customer_cheque_management.action_customer_cheque
+msgid "Click to receive a new customer payment."
+msgstr ""
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.view_customer_cheque_form
+msgid "Collect"
+msgstr "تحصيل"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields.selection,name:customer_cheque_management.selection__customer_cheque__state__collected
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.view_customer_cheque_search
+msgid "Collected"
+msgstr "تم التحصيل"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__collect_date
+msgid "Collection Date"
+msgstr "تاريخ التحصيل"
+
+#. module: customer_cheque_management
+#: model:ir.actions.act_window,name:customer_cheque_management.action_customer_cheque
+#: model:ir.model,name:customer_cheque_management.model_customer_cheque
+#: model:ir.ui.menu,name:customer_cheque_management.menu_customer_payments
+msgid "Collection Management"
+msgstr "إدارة التحصيل"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__collector_id
+#: model:res.groups,name:customer_cheque_management.group_cheque_management_collector
+msgid "Collector"
+msgstr "المحصل"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.refusal_view_form
+msgid "Confirm"
+msgstr "تأكيد"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__create_uid
+#: model:ir.model.fields,field_description:customer_cheque_management.field_refusal__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__create_date
+#: model:ir.model.fields,field_description:customer_cheque_management.field_refusal__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__partner_id
+msgid "Customer"
+msgstr "العميل"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__bank_id
+msgid "Customer Bank"
+msgstr "بنك العميل"
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.report_cash_cheque_receipt
+msgid "Date:"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.view_customer_cheque_form
+msgid "Dates"
+msgstr "التواريخ"
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.view_customer_cheque_form
+msgid "Deposit"
+msgstr "إيداع"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__deposit_date
+msgid "Deposit Date"
+msgstr "تاريخ الإيداع"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields.selection,name:customer_cheque_management.selection__customer_cheque__state__deposited
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.view_customer_cheque_search
+msgid "Deposited"
+msgstr "تم الإيداع"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__display_name
+#: model:ir.model.fields,field_description:customer_cheque_management.field_refusal__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__cheque_date
+msgid "Document Date"
+msgstr "تاريخ المستند"
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.report_cash_cheque_receipt
+msgid "Due Date:"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:res.groups,name:customer_cheque_management.group_cheque_management_final_collector
+msgid "Final Collector"
+msgstr "المحصل النهائي"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__second_move_id
+msgid "Final Journal Entry"
+msgstr "قيد اليومية النهائي"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__first_move_id
+msgid "First Journal Entry"
+msgstr "قيد اليومية الأول"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,help:customer_cheque_management.field_customer_cheque__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__id
+#: model:ir.model.fields,field_description:customer_cheque_management.field_refusal__id
+msgid "ID"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,help:customer_cheque_management.field_customer_cheque__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,help:customer_cheque_management.field_customer_cheque__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,help:customer_cheque_management.field_customer_cheque__message_has_error
+#: model:ir.model.fields,help:customer_cheque_management.field_customer_cheque__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,help:customer_cheque_management.field_account_journal__show_in_customer_payments
+msgid "Indicates whether this journal should be shown in customer payments."
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model,name:customer_cheque_management.model_account_journal
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__journal_id
+msgid "Journal"
+msgstr "دفتر اليومية"
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.view_customer_cheque_form
+msgid "Journal Entries"
+msgstr "قيود اليومية"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__write_uid
+#: model:ir.model.fields,field_description:customer_cheque_management.field_refusal__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__write_date
+#: model:ir.model.fields,field_description:customer_cheque_management.field_refusal__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.report_cash_cheque_receipt
+msgid "Logo"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.module.category,description:customer_cheque_management.category_cheque_management
+msgid "Manage customer cheques"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields.selection,name:customer_cheque_management.selection__customer_cheque__payment_type__network
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.view_customer_cheque_search
+msgid "Network"
+msgstr "شبكة"
+
+#. module: customer_cheque_management
+#. odoo-python
+#: code:addons/customer_cheque_management/models/customer_cheque.py:0
+msgid "New"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__notes
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.view_customer_cheque_form
+msgid "Notes"
+msgstr "ملاحظات"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,help:customer_cheque_management.field_customer_cheque__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,help:customer_cheque_management.field_customer_cheque__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.report_cash_cheque_receipt
+msgid "On Bank:"
+msgstr ""
+
+#. module: customer_cheque_management
+#. odoo-python
+#: code:addons/customer_cheque_management/models/customer_cheque.py:0
+msgid "Only audited items can be collected."
+msgstr "يمكن فقط تحصيل العناصر التي تم تدقيقها."
+
+#. module: customer_cheque_management
+#. odoo-python
+#: code:addons/customer_cheque_management/models/customer_cheque.py:0
+msgid "Only deposited items can be audited."
+msgstr "يمكن فقط تحصيل العناصر التي تم إيداعها."
+
+#. module: customer_cheque_management
+#. odoo-python
+#: code:addons/customer_cheque_management/models/customer_cheque.py:0
+msgid "Only receipts in \"Received\" state can be changed to \"Deposited\"."
+msgstr "يمكن فقط تحويل الحالة المستلمة إلى مودع."
+
+#. module: customer_cheque_management
+#. odoo-python
+#: code:addons/customer_cheque_management/models/customer_cheque.py:0
+msgid "Only receipts in \"Received\" state can be deleted."
+msgstr "يمكن فقط حذف السندات في حالة مستلم."
+
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.report_cash_cheque_receipt
+msgid "Operation Type:"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.view_customer_cheque_form
+msgid "Payment Information"
+msgstr "معلومات الدفع"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__payment_type
+msgid "Payment Type"
+msgstr "نوع الدفع"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__rating_ids
+msgid "Ratings"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_refusal__reason
+msgid "Reason"
+msgstr "السبب"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__name
+msgid "Receipt Number"
+msgstr "رقم الإيصال"
+
+#. module: customer_cheque_management
+#: model:ir.actions.report,name:customer_cheque_management.action_report_action_name
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.report_cash_cheque_receipt
+msgid "Receipt Voucher"
+msgstr "إيصال إستلام"
+
+
+
+#. module: customer_cheque_management
+#: model:ir.model.fields.selection,name:customer_cheque_management.selection__customer_cheque__state__received
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.view_customer_cheque_search
+msgid "Received"
+msgstr "مستلم"
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.report_cash_cheque_receipt
+msgid "Received From Mr. / Ms.:"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.report_cash_cheque_receipt
+msgid "Received Voucher"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__ref
+msgid "Reference"
+msgstr "المرجع"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields.selection,name:customer_cheque_management.selection__refusal__type__refusal
+msgid "Refusal"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model,name:customer_cheque_management.model_refusal
+msgid "Refusal Reason"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.view_customer_cheque_form
+msgid "Reject"
+msgstr "رفض"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields.selection,name:customer_cheque_management.selection__customer_cheque__state__rejected
+msgid "Rejected"
+msgstr "تم الرفض"
+
+#. module: customer_cheque_management
+#. odoo-python
+#: code:addons/customer_cheque_management/wizard/refusal.py:0
+msgid "Rejected - %s"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__reject_date
+msgid "Rejection Date"
+msgstr "تاريخ الرفض"
+
+#. module: customer_cheque_management
+#: model:mail.template,subject:customer_cheque_management.email_template_cheque_reminder
+msgid "Reminder: Cheque due for collection - ${object.name}"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields.selection,name:customer_cheque_management.selection__refusal__type__return
+msgid "Return"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_account_journal__show_in_customer_payments
+msgid "Show in Customer Payments"
+msgstr "إظهار في دفعات العملاء"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__state
+msgid "Status"
+msgstr "الحالة"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,help:customer_cheque_management.field_customer_cheque__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.report_cash_cheque_receipt
+msgid "The Sum of:"
+msgstr ""
+
+#. module: customer_cheque_management
+#. odoo-python
+#: code:addons/customer_cheque_management/models/customer_cheque.py:0
+msgid "The customer %s does not have a defined receivable account."
+msgstr ""
+
+#. module: customer_cheque_management
+#. odoo-python
+#: code:addons/customer_cheque_management/models/customer_cheque.py:0
+msgid "The specified journal (%s) does not have a default account."
+msgstr ""
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.report_cash_cheque_receipt
+msgid "Transfer/Cheque/Receipt No.:"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.view_customer_cheque_search
+msgid "Transfers"
+msgstr "تحويلات"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_refusal__type
+msgid "Type"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,help:customer_cheque_management.field_customer_cheque__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,help:customer_cheque_management.field_customer_cheque__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: customer_cheque_management
+#. odoo-python
+#: code:addons/customer_cheque_management/models/customer_cheque.py:0
+msgid "You must specify a journal."
+msgstr ""
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.view_customer_cheque_form
+msgid "إدارة مدفوعات العملاء"
+msgstr ""
+
+#. module: customer_cheque_management
+#. odoo-python
+#: code:addons/customer_cheque_management/models/customer_cheque.py:0
+msgid "إيداع %s - %s"
+msgstr ""
+
+#. module: customer_cheque_management
+#. odoo-python
+#: code:addons/customer_cheque_management/models/customer_cheque.py:0
+msgid "إيداع نقدي - %s"
+msgstr ""
+
+#. module: customer_cheque_management
+#. odoo-python
+#: code:addons/customer_cheque_management/models/customer_cheque.py:0
+msgid "إيداع: %s %s"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.report_cash_cheque_receipt
+msgid ""
+"استلمنا من\n"
+"                                    السيد\n"
+"                                    / السادة :"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.report_cash_cheque_receipt
+msgid "التاريخ:"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.report_cash_cheque_receipt
+msgid "المبلغ:"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.report_cash_cheque_receipt
+msgid "تاريخ الاستحقاق :"
+msgstr ""
+
+#. module: customer_cheque_management
+#. odoo-python
+#: code:addons/customer_cheque_management/models/customer_cheque.py:0
+msgid "تحصيل %s - %s"
+msgstr ""
+
+#. module: customer_cheque_management
+#. odoo-python
+#: code:addons/customer_cheque_management/models/customer_cheque.py:0
+msgid "تحصيل نقدي - %s"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.report_cash_cheque_receipt
+msgid "تحويل\\شيك\\إيصال رقم:"
+msgstr ""
+
+#. module: customer_cheque_management
+#. odoo-python
+#: code:addons/customer_cheque_management/models/customer_cheque.py:0
+msgid "تم إيداع %s بنجاح وإنشاء القيد المحاسبي."
+msgstr ""
+
+#. module: customer_cheque_management
+#. odoo-python
+#: code:addons/customer_cheque_management/models/customer_cheque.py:0
+msgid "تم إيداع %s. المتابعة على تاريخ التحصيل: %s"
+msgstr ""
+
+#. module: customer_cheque_management
+#. odoo-python
+#: code:addons/customer_cheque_management/models/customer_cheque.py:0
+msgid "تم الإيداع - %s"
+msgstr ""
+
+#. module: customer_cheque_management
+#. odoo-python
+#: code:addons/customer_cheque_management/models/customer_cheque.py:0
+msgid "تم التحصيل - %s"
+msgstr ""
+
+#. module: customer_cheque_management
+#. odoo-python
+#: code:addons/customer_cheque_management/models/customer_cheque.py:0
+msgid "تم التدقيق - %s"
+msgstr ""
+
+#. module: customer_cheque_management
+#. odoo-python
+#: code:addons/customer_cheque_management/models/customer_cheque.py:0
+msgid "تم تدقيق %s بنجاح من قبل المحاسب."
+msgstr ""
+
+#. module: customer_cheque_management
+#. odoo-python
+#: code:addons/customer_cheque_management/wizard/refusal.py:0
+msgid "تم رفض %s. يرجى تصحيح الأخطاء والمتابعة."
+msgstr ""
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.report_cash_cheque_receipt
+msgid "سند استلام"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.report_cash_cheque_receipt
+msgid "سند قبض"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.report_cash_cheque_receipt
+msgid "على بنك :"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.report_cash_cheque_receipt
+msgid "مبلغ وقدره :"
+msgstr ""
+
+#. module: customer_cheque_management
+#. odoo-python
+#: code:addons/customer_cheque_management/wizard/refusal.py:0
+msgid "متابعة على %s مرتجع"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.view_customer_cheque_list
+msgid "مدفوعات العملاء"
+msgstr ""
+
+#. module: customer_cheque_management
+#. odoo-python
+#: code:addons/customer_cheque_management/wizard/refusal.py:0
+msgid "مرتجع: %s %s"
+msgstr ""
+
+#. module: customer_cheque_management
+#. odoo-python
+#: code:addons/customer_cheque_management/wizard/refusal.py:0
+msgid "مرفوض: %s %s"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.report_cash_cheque_receipt
+msgid "نوع العملية:"
+msgstr ""
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.report_cash_cheque_receipt
+msgid ""
+"وذلك\n"
+"                                    عن\n"
+"                                    :"
+msgstr ""
+
+#. module: customer_cheque_management
+#. odoo-python
+#: code:addons/customer_cheque_management/wizard/refusal.py:0
+msgid "يمكن فقط ارتداد الشيكات والتحويل البنكي."
+msgstr ""
+
+#. module: customer_cheque_management
+#. odoo-python
+#: code:addons/customer_cheque_management/wizard/refusal.py:0
+msgid "يمكن فقط رفض العناصر المودعة أو التي تم تدقيقها."
+msgstr ""
+
+#. module: customer_cheque_management
+#: model:ir.model.fields.selection,name:customer_cheque_management.selection__customer_cheque__payment_reason__contract_addendum
+msgid "Contract Addendum"
+msgstr "ملحق عقد"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields.selection,name:customer_cheque_management.selection__customer_cheque__payment_reason__contract_initiation
+msgid "Contract Initiation"
+msgstr "بداية تعاقد"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields.selection,name:customer_cheque_management.selection__customer_cheque__payment_reason__direct_sale
+msgid "Direct Sale"
+msgstr "بيع مباشر"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields.selection,name:customer_cheque_management.selection__customer_cheque__payment_reason__monthly_refill
+msgid "Monthly Refill"
+msgstr "تعبئة شهرية"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__payment_reason
+msgid "Payment Reason"
+msgstr "سبب الدفع"
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.view_customer_cheque_search
+msgid "Contract Addendums"
+msgstr "ملحق عقد"
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.view_customer_cheque_search
+msgid "Contract Initiations"
+msgstr "بداية تعاقد"
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.view_customer_cheque_search
+msgid "Monthly Refills"
+msgstr "تعبئة شهرية"
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.view_customer_cheque_search
+msgid "Direct Sales"
+msgstr "بيع مباشر"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__collect_representative_id
+msgid "Collect Representative"
+msgstr "ممثل التحصيل"
+
+#. module: customer_cheque_management
+#: model_terms:ir.ui.view,arch_db:customer_cheque_management.view_customer_cheque_form
+msgid "Represntatives"
+msgstr "الممثلين"
+
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__sale_representative_id
+msgid "Sale Representative"
+msgstr "ممثل المبيعات"
+
+#. module: customer_cheque_management
+#: model:ir.model.fields,field_description:customer_cheque_management.field_customer_cheque__service_representative_id
+msgid "Service Representative"
+msgstr "ممثل الخدمة"

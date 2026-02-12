@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    
+    <t t-name="pos_orders_all.GiftCouponButton" t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
+        <xpath expr="//t[@t-if='props.showRemainingButtons']/div" position="inside">
+            <button t-att-class="buttonClass" t-on-click="() => this.clickGiftCoupon()">
+                <i class="fa fa-gift me-1" role="img" aria-label="Gift Card Coupon" title="Gift Card Coupon" /> Coupon
+            </button>
+            <button t-att-class="buttonClass" t-on-click="() => this.createSaleOrder()">
+                <i class="fa fa-shopping-cart me-1" role="img" aria-label="Create Sale Order" title="Create Sale Order" /> Create Sale Order
+            </button>
+            <button t-att-class="buttonClass" t-on-click="() => this.openSaleOrder()" t-if="pos.config.check">
+                <i class="fa fa-shopping-cart me-1" role="img" aria-label="Sale Orders" title="Sale Orders" /> Sale Orders
+            </button>
+            <button t-if="pos.config.allow_bag_charges" t-att-class="buttonClass" t-on-click="() => this.bagClick()">
+                <i class="fa fa-shopping-bag me-1" role="img" aria-label="Bag Charges" title="Bag Charges" /> Bag
+            </button>
+            <button t-att-class="buttonClass" t-on-click="() => this.clickPosOrders()" t-if="pos.config.show_order">
+                <i class="fa fa-university me-1" role="img" aria-label="POS Orders" title="POS Orders" /> Orders
+            </button>
+            <button t-att-class="buttonClass" t-on-click="() => this.returnBarcodeClick()">
+                <i class="fa fa-barcode me-1" role="img" aria-label="Return order with Barcode" title="Return order with Barcode" /> Return Order with Barcode
+            </button>
+           
+        </xpath>
+    </t>
+</templates>

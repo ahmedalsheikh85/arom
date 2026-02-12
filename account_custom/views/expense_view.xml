@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hrExpense_form_inherit" model="ir.ui.view">
+        <field name="name">HR Expense</field>
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="hr_expense.hr_expense_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='analytic_distribution']" position="after">
+                   <field name="expense_tags_ids"
+                       widget="many2many_tags"
+                       />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_hrExpense_tree_inherit" model="ir.ui.view">
+        <field name="name">HR Expense</field>
+        <field name="model">hr.expense.sheet</field>
+        <field name="inherit_id" ref="hr_expense.view_hr_expense_sheet_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='analytic_distribution']" position="after">
+                   <field name="expense_tags_ids"
+                       widget="many2many_tags"
+                       />
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

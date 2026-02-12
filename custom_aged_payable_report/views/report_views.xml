@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_account_report_ar_ex" model="ir.actions.client">
+        <field name="name">Aged Receivable - Extended</field>
+        <field name="tag">account_report</field>
+        <field name="path">aged-receivable-extended</field>
+        <field name="context" eval="{'report_id': ref('custom_aged_payable_report.aged_receivable_report_extended')}" />
+    </record>
+
+    <record id="action_account_report_ap_ex" model="ir.actions.client">
+        <field name="name">Aged Payable - Extended</field>
+        <field name="tag">account_report</field>
+        <field name="path">aged-payable-extended</field>
+        <field name="context" eval="{'report_id': ref('custom_aged_payable_report.aged_payable_report_extended')}" />
+    </record>
+
+    <!-- <menuitem id="menu_action_account_report_aged_payable_ex" name="Aged Payable - Extended" action="action_account_report_ap_ex"/> -->
+    <menuitem id="menu_action_account_report_aged_receivable_ex" name="Aged Receivable - Extended" action="action_account_report_ar_ex" parent="account.account_reports_partners_reports_menu"/>
+
+
+</odoo>

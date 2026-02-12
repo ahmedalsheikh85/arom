@@ -1,0 +1,123 @@
+<odoo>
+    <record id="view_expense_distribution_form" model="ir.ui.view">
+        <field name="name">expense.distribution.form</field>
+        <field name="model">expense.distribution</field>
+        <field name="arch" type="xml">
+            <form string="Expense Distribution">
+                <header>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,computed,distributed,posted"
+                           options="{'clickable': false}"/>
+
+                    <button name="action_compute_expense" type="object" string="Compute Expense"
+                            class="oe_highlight"
+                            invisible="state != 'draft' or move_id != False"
+                            />
+
+                    <button name="action_calculate_distribution" type="object" string="Compute Distribution"
+                            invisible="state != 'computed' or move_id != False"
+                            />
+
+                    <button name="action_create_move" type="object" string="Create Journal Entry"
+                            class="oe_highlight"
+                            invisible="state != 'distributed' or move_id != False"
+                            />
+
+                    <button name="unlink" type="object" string="Delete"
+                            invisible="state != 'draft'"
+                            confirm="Are you sure you want to delete this distribution?"
+                            groups="account.group_account_manager"/>
+                    <button string="Reset to Draft" name="action_reset_to_draft" type="object" invisible="state not in ['computed', 'distributed' ,'posted']"/>
+                </header>
+
+                <sheet>
+                    <div>
+                        <h3><field name="name" readonly="1"/></h3>
+                    </div>
+
+                    <group>
+                        <group string="Period">
+                            <field name="date_from" readonly="state == 'posted'"/>
+                            <field name="date_to" readonly="state == 'posted'"/>
+                        </group>
+                        <group string="Expense">
+                            <field name="expense_account_id" readonly="state == 'posted'"/>
+                            <field name="analytic_account_id" readonly="state == 'posted'"/>
+                            <field name="product_id" readonly="state == 'posted'" domain="[('product_tmpl_id.is_expense_distribution_product', '=', True)]"/>
+                            <field name="expense_amount" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group string="Distribution Method">
+                            <field name="distribution_method" readonly="state == 'posted'" required="1" force_save="1"/>
+                        </group>
+                        <group string="Posting">
+                            <field name="journal_id" required="1" readonly="state == 'posted'"/>
+                            <field name="move_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description"  readonly="state == 'posted'"/>
+                    </group>
+
+                    <notebook>
+                        <page string="Distribution Lines">
+                            <field name="distribution_lines" readonly="state == 'posted'">
+                                 <list editable="bottom">
+                                    <field name="analytic_account_id" required="1"/>
+                                    <field name="revenue_amount" readonly="1"/>
+                                    <field name="employee_count" readonly="1"/>
+                                    <field name="area_sqm" readonly="1"/>
+                                    <field name="distribution_percentage" readonly="distribution_method != 'manual'"/>
+                                    <field name="distribution_amount" readonly="distribution_method != 'manual'"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+
+                <chatter>
+                    <field name="message_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_follower_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_expense_distribution_list" model="ir.ui.view">
+        <field name="name">expense.distribution.list</field>
+        <field name="model">expense.distribution</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="expense_account_id"/>
+                <field name="analytic_account_id"/>
+                <field name="expense_amount"/>
+                <field name="distribution_method"/>
+                <field name="state" widget="badge"/>
+                <field name="journal_id"/>
+                <field name="move_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_expense_distribution" model="ir.actions.act_window">
+        <field name="name">Expense Distribution</field>
+        <field name="res_model">expense.distribution</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new expense distribution, then click "Compute Expense", followed by "Compute Distribution", and finally "Create Journal Entry".
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_expense_distribution_root" name="Expense Distribution"
+              parent="account.menu_finance_entries"
+              groups="account.group_account_user"
+              action="action_expense_distribution"/>
+</odoo>

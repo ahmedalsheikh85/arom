@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_customer_cheque_list" model="ir.ui.view">
+        <field name="name">customer.cheque.list</field>
+        <field name="model">customer.cheque</field>
+        <field name="arch" type="xml">
+            <list string="مدفوعات العملاء">
+                <field name="name"/>
+                <field name="payment_type"/>
+                <field name="partner_id"/>
+                <field name="cheque_date"/>
+                <field name="amount"/>
+                <field name="journal_id"/>
+                <field name="state"/>
+                
+            </list>
+        </field>
+    </record>
+
+    <record id="view_customer_cheque_form" model="ir.ui.view">
+        <field name="name">customer.cheque.form</field>
+        <field name="model">customer.cheque</field>
+        <field name="arch" type="xml">
+            <form string="إدارة مدفوعات العملاء">
+                <header>
+                    <field name="state" widget="statusbar"/>
+                    
+                    <!-- الأزرار الأساسية - نستخدم invisible مع شروط -->
+                    <button name="action_deposit" string="Deposit" type="object" class="btn-primary" 
+                            invisible="state != 'received'" groups="customer_cheque_management.group_cheque_management_collector"/>
+                    <button name="action_audit" string="Audit" type="object" class="btn-warning"
+                            invisible="state != 'deposited'" groups="customer_cheque_management.group_cheque_management_auditor"/>
+                    <button name="action_collect" string="Collect" type="object" class="btn-success"
+                            invisible="state != 'audited'" groups="customer_cheque_management.group_cheque_management_final_collector"/>
+                    <button name="action_reject" string="Reject" type="object" class="btn-danger"
+                            invisible="state not in ['deposited', 'audited']"/>
+                    <button name="action_bounce" string="Bounce" type="object" class="btn-danger"
+                            invisible="payment_type != 'cheque' or state != 'audited'" groups="customer_cheque_management.group_cheque_management_final_collector"/>
+                    
+                </header>
+
+                <sheet>
+                    <div>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                        <group string="Payment Information">
+                            <group>
+                                <field name="payment_type" readonly="state in ['collected', 'rejected', 'bounced']"/>
+                                <field name="ref" invisible="payment_type not in ['cheque', 'transfer', 'network']" required="payment_type in ['cheque', 'transfer']" readonly="state in ['collected', 'rejected', 'bounced']"/>
+                                <field name="partner_id" readonly="state in ['collected', 'rejected', 'bounced']"/>
+                                
+                                <field name="amount" readonly="state in ['collected', 'rejected', 'bounced']"/>
+                                <field name="currency_id" readonly="state in ['collected', 'rejected', 'bounced']"/>
+                                <field name="accountant_id" invisible="1"/>
+                                <field name="auditor_id" invisible="1"/>
+                                <field name="collector_id" invisible="1"/>
+                            </group>
+                            <group>
+                                <field name="payment_reason" readonly="state in ['collected', 'rejected', 'bounced']"/>
+                                <field name="bank_id"
+                                    invisible="payment_type == 'cash'" required="payment_type not in ['cash', 'network']" readonly="state in ['collected', 'rejected', 'bounced']"/>
+                                <field name="journal_id" invisible="payment_type not in ['cheque', 'transfer', 'network']" domain="[('type', '=', 'bank'), ('show_in_customer_payments', '=', True)]" readonly="state in ['collected', 'rejected', 'bounced']" required="1"/>
+                                <field name="journal_id" invisible="payment_type in ['cheque', 'transfer', 'network']" domain="[('type', '=', 'cash'), ('show_in_customer_payments', '=', True)]" readonly="state in ['collected', 'rejected', 'bounced']" required="1"/>
+                                <field name="cheque_date" readonly="state in ['collected', 'rejected', 'bounced']" required="1"/>
+                                <field name="company_id" readonly="state != 'received'" groups="base.group_multi_company"/>
+                            </group>
+                        </group>
+                    <group >
+                        <group string="Dates">
+                            <field name="deposit_date" readonly="1"/>
+                            <field name="audit_date" readonly="1"/>
+                            <field name="collect_date" readonly="1"/>
+                            <field name="reject_date" readonly="1"/>
+                            <field name="bounce_date" readonly="1"
+                                   invisible="payment_type == 'cash'"/>
+                        </group>
+                        <group string="Represntatives">
+                            <field name="sale_representative_id" />
+                            <field name="service_representative_id" />
+                            <field name="collect_representative_id" />
+                        </group>
+                    </group>
+
+                    <group string="Notes">
+                        <field name="notes" readonly="state in ['collected', 'rejected', 'bounced']"/>
+                    </group>
+
+                    <group string="Journal Entries" colspan="2" groups="customer_cheque_management.group_cheque_management_final_collector">
+                        <field name="first_move_id"  invisible="not first_move_id"/>
+                        <field name="second_move_id" readonly="1" invisible="not second_move_id"/>
+                    </group>
+                </sheet>
+
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ✅ البحث المبسط -->
+    <record id="view_customer_cheque_search" model="ir.ui.view">
+        <field name="name">customer.cheque.search</field>
+        <field name="model">customer.cheque</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="payment_type"/>
+                <field name="state"/>
+                <field name="cheque_date"/>
+                <filter string="Received" name="received" domain="[('state', '=', 'received')]"/>
+                <filter string="Deposited" name="deposited" domain="[('state', '=', 'deposited')]"/>
+                <filter string="Audited" name="audited" domain="[('state', '=', 'audited')]"/>
+                <filter string="Collected" name="collected" domain="[('state', '=', 'collected')]"/>
+                <filter string="Cheques" name="cheques" domain="[('payment_type', '=', 'cheque')]"/>
+                <filter string="Transfers" name="transfers" domain="[('payment_type', '=', 'transfer')]"/>
+                <filter string="Cash" name="cash" domain="[('payment_type', '=', 'cash')]"/>
+                <filter string="Network" name="network" domain="[('payment_type', '=', 'network')]"/>
+                <filter string="Direct Sales" name="direct_sales" domain="[('payment_reason', '=', 'direct_sale')]"/>
+                <filter string="Contract Initiations" name="contract_initiations" domain="[('payment_reason', '=', 'contract_initiation')]"/>
+                <filter string="Monthly Refills" name="monthly_refills" domain="[('payment_reason', '=', 'monthly_refill')]"/>
+                <filter string="Contract Addendums" name="contract_addendums" domain="[('payment_reason', '=', 'contract_addendum')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_customer_cheque" model="ir.actions.act_window">
+        <field name="name">Collection Management</field>
+        <field name="res_model">customer.cheque</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_customer_cheque_list"/>
+        <field name="search_view_id" ref="view_customer_cheque_search"/>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Click to receive a new customer payment.
+            </p>
+        </field>
+    </record>
+</odoo>

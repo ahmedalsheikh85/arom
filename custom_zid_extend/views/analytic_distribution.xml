@@ -1,0 +1,14 @@
+<odoo>
+    <data>
+        <record id="view_zid_config_analytic_zid_form_inherit" model="ir.ui.view">
+            <field name="name">view.zid.config.analytic.zid.form.inherit</field>
+            <field name="model">account.analytic.distribution.model</field>
+            <field name="inherit_id" ref="analytic.account_analytic_distribution_model_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='account_prefix']" position="after">
+                    <field name="zid_config_id"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

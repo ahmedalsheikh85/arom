@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_move_form_inherit" model="ir.ui.view">
+        <field name="name">account.move.view.form.inherit</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='journal_div']" position="after">
+                    <field name="order_creation_date" invisible="move_type != 'out_invoice'"/>
+                </xpath>
+            <xpath expr="//notebook" position="inside">
+                    <page string="Zid information">
+                        <group>
+                            <group name="custom_info" string="customers info">
+                                 <field name="client_order_ref" />
+                              </group>
+                            <group name="payment_info" string="payments info">
+                                 <field name="zid_payment_method" />
+                                 <field name="payment_status" />
+                             </group>
+                        </group>
+                        <group>
+                            <group name="shipping_info" string="shipping info">
+                                 <field name="shipping_method_name" />
+                                 <field name="shipping_company_tracking" />
+                                 <field name="shipping_full_address" />
+                                 <field name="shipping_country_name" />
+                                 <field name="shipping_city_name" />
+                                 <field name="shipping_district" />
+                                 <field name="zid_config_id"/>
+                            </group>
+                            <group name="general_info" string="general info">
+                                 <field name="store_name" />
+                                 <field name="source" />
+                                 <field name="coupon" />
+                                 <field name="order_status" />
+                                 <field name="order_currency" />
+                                 <field name="qitaf_value" />
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+        </field>    
+    </record>
+
+    <record id="view_account_invoice_filter_inherit" model="ir.ui.view">
+        <field name="name">account.move.view.form.inherit</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='next_payment_date']" position="after">
+                <field name="zid_id" />
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

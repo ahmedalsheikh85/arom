@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_report_requisition" model="ir.actions.report">
+        <field name="name">Requisition Lines</field>
+        <field name="model">material.purchase.requisition</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">material_purchase_requisitions_ext.requisition_report</field>
+        <field name="report_file">material_purchase_requisitions_ext.requisition_report</field>
+        <field name="print_report_name">'%s' % object.name</field>
+        <field name="binding_model_id" ref="model_material_purchase_requisition"/>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

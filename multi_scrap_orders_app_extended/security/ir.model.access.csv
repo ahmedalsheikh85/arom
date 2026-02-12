@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_stock_scrap_orders_user,stock.scrap.orders.user,model_stock_scrap_orders,multi_scrap_orders_app_extended.group_user_stock_scrap_orders,1,1,1,1
+access_stock_scrap_orders_line_user,stock.scrap.orders.line.user,model_stock_scrap_orders_line,multi_scrap_orders_app_extended.group_user_stock_scrap_orders,1,1,1,1
+access_stock_scrap_orders_dm,stock.scrap.orders.dm,model_stock_scrap_orders,multi_scrap_orders_app_extended.group_dm_stock_scrap_orders,1,1,1,1
+access_stock_scrap_orders_line_dm,stock.scrap.orders.line.dm,model_stock_scrap_orders_line,multi_scrap_orders_app_extended.group_dm_stock_scrap_orders,1,1,1,1
+access_stock_scrap_orders_dsg,stock.scrap.orders.dsg,model_stock_scrap_orders,multi_scrap_orders_app_extended.group_gsm_stock_scrap_orders,1,1,1,1
+access_stock_scrap_orders_line_dsg,stock.scrap.orders.line.dsg,model_stock_scrap_orders_line,multi_scrap_orders_app_extended.group_gsm_stock_scrap_orders,1,1,1,1

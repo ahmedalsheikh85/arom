@@ -1,0 +1,29 @@
+<odoo>
+    <!-- Rule: Product visible only in allowed companies -->
+    <record id="product_company_rule_user" model="ir.rule">
+        <field name="name">Product restricted by company</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/> <!-- rule applies to all -->
+        <field name="domain_force">[
+    '|',
+        ('company_id', 'parent_of', company_id),
+        '&amp;',
+            ('company_id', '=', False),
+            '|',
+                ('allowed_company_ids', '=', False),
+                ('allowed_company_ids', 'parent_of', company_id)
+]</field>
+
+
+    </record>
+
+    <record id="product_company_rule_admin" model="ir.rule">
+        <field name="name">Product restricted by company</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="groups" eval="[(4, ref('base.group_system'))]"/> <!-- rule applies to all -->
+        <field name="domain_force">[
+            
+            (1,  '=', 1)
+        ]</field>
+    </record>
+</odoo>

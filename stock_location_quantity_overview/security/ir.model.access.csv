@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_stock_location_quantity_overview_user,stock.location.quantity.overview.user,model_stock_location_quantity_overview,group_stock_location,1,1,1,1
+access_custom_excel_class,access_custom_excel_class,model_location_excel_class,group_stock_location,1,1,1,1
+

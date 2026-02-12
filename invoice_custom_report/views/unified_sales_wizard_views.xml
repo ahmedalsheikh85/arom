@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_unified_sales_wizard_form" model="ir.ui.view">
+        <field name="name">unified.sales.wizard.form</field>
+        <field name="model">unified.sales.wizard</field>
+        <field name="arch" type="xml">
+            <form string="تقرير مبيعات المنتجات بالوحدات الموحدة">
+                <sheet>
+                    <group>
+                        <group string="نطاق التاريخ">
+                            <field name="date_from" required="1"/>
+                            <field name="date_to" required="1"/>
+                        </group>
+                        <group string="الفلاتر">
+                            <field name="company_ids" widget="many2many_tags" 
+                                   placeholder="اختر الشركات..." required="1"/>
+                            <field name="analytic_account_ids" widget="many2many_tags" 
+                                   placeholder="اختر الحسابات التحليلية... اترك فارغاً ليشمل الكل"/>
+                            <field name="product_template_ids" widget="many2many_tags" 
+                               placeholder="اختر المنتجات... اترك فارغاً ليشمل الكل"/>
+                        </group>
+                    </group>
+                    
+                    <div style="margin-top: 20px; padding: 15px; background: #e3f2fd; border-radius: 5px; border: 1px solid #2196f3;">
+                        <h4 style="color: #0d47a1; margin-bottom: 10px;">📊 تقرير مبيعات المنتجات بالوحدات الموحدة</h4>
+                        <p style="margin: 0; color: #1565c0;">
+                            <strong>المميزات:</strong> تجميع المنتجات حسب النوع • تحويل الزيوت للتر • جمع القطع • متابعة المرتجعات • فلترة بالحساب التحليلي
+                        </p>
+                        <p style="margin: 5px 0 0 0; color: #1565c0; font-size: 12px;">
+                            ⚡ <strong>جديد:</strong> التجميع التلقائي لكل variants لنفس المنتج
+                        </p>
+                    </div>
+                </sheet>
+                <footer>
+                    <button name="action_export_excel" string="📈 تصدير التقرير الموحد" type="object" class="btn-primary"
+                            title="تصدير تقرير المبيعات الموحد مجمع بالوحدات القياسية"/>
+                    <button string="إلغاء" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

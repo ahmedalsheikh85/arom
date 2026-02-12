@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+group_stock_group_stock_manager_update_force_date,access.custom.stock.adjustment.model.update.force.date,custom_stock_adjustment.model_update_force_date,stock.group_stock_manager,1,1,1,1

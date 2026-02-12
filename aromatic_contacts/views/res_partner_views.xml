@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_partner_form" model="ir.ui.view">
+        <field name="name">res.partner.view.form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//form/div[1]" position="before">
+                <field name="same_phone_partner_id" invisible="1"/>
+                <div class="alert alert-warning oe_edit_only" role="alert" name="warning_tax" invisible="not same_phone_partner_id">
+                  A partner with the same phone number already exists (<field name="same_phone_partner_id" context="{'show_address': False, 'show_vat': False}"/>), you cannot create customers with the same phone number.
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='phone']" position="attributes">
+                <attribute name="required">True</attribute>
+            </xpath>
+            <xpath expr="//field[@name='vat']" position="attributes">
+                <attribute name="required">is_company</attribute>
+            </xpath>
+            <xpath expr="//field[@name='street']" position="attributes">
+                <attribute name="required">is_company</attribute>
+            </xpath>
+            <xpath expr="//field[@name='street2']" position="attributes">
+                <attribute name="required">is_company</attribute>
+            </xpath>
+            <xpath expr="//field[@name='city']" position="attributes">
+                <attribute name="required">is_company</attribute>
+            </xpath>
+            <xpath expr="//field[@name='state_id']" position="attributes">
+                <attribute name="required">is_company</attribute>
+            </xpath>
+            <xpath expr="//field[@name='zip']" position="attributes">
+                <attribute name="required">is_company</attribute>
+            </xpath>
+            <xpath expr="//field[@name='zip']" position="attributes">
+                <attribute name="invisible">is_company</attribute>
+            </xpath>
+            <xpath expr="//field[@name='country_id']" position="attributes">
+                <attribute name="readonly">is_company</attribute>
+            </xpath>
+            <xpath expr="//field[@name='function']" position="before">
+                    <field name="is_scenting_customer" force_save="1"/>
+                    <field name="is_pos_customer" force_save="1"/>
+                    <field name="is_gov" force_save="1"/>
+                </xpath>
+            <xpath expr="//field[@name='user_id']" position="before">
+                <field name="cr_expiry_date"/>
+            </xpath>
+        </field>
+    </record>
+    
+    <record id="partner_view_form_inherit_zb_partner_approve" model="ir.ui.view">
+        <field name="name">partner_view_form_inherit_zb_partner_approve</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="zb_partner_approve.partner_view_form_inherit_zb_partner_approve"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="attributes">
+                <attribute name="invisible">(is_pos_customer)</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="aromatic_view_partner_property_form" model="ir.ui.view">
+            <field name="name">res.partner</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="account.view_partner_property_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='property_supplier_payment_term_id']/.." position="after">
+                    <field name="is_scenting_customer" invisible="1"/>
+                    <group string="Representative" invisible="not is_scenting_customer" >
+                        <field name="sale_representative_id" />
+                        <field name="service_representative_id" />
+                        <field name="collect_representative_id" />
+                    </group>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="action_scenting_customers" model="ir.actions.act_window">
+            <field name="name">Customers</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">res.partner</field>
+            <field name="domain">[('is_scenting_customer', '=', True)]</field>
+            <field name="context">{'default_is_scenting_customer': True}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    No Customers Found!
+                </p>
+            </field>
+        </record>
+
+
+</odoo>

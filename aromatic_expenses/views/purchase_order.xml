@@ -1,0 +1,57 @@
+<odoo>
+
+  <record model="ir.ui.view" id="purchase_order_form_inherit_expenses">
+    <field name="name">purchase.purchase.order.form.inherit.approval</field>
+    <field name="model">purchase.order</field>
+    <field name="inherit_id" ref="purchase.purchase_order_form" />
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='partner_id']" position="after">
+      </xpath>
+      <xpath expr="//field[@name='order_line']//list//field[@name='product_qty']" position="before">
+        <field name="employee_id" />
+      </xpath>
+    </field>
+  </record>
+
+
+  <record id="account_move_inherit_view_id" model="ir.ui.view">
+    <field name="name">account.move.inherit.view.form</field>
+    <field name="model">account.move</field>
+    <field name="inherit_id" ref="account.view_move_form" />
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='analytic_distribution']"
+        position="before">
+        <field name="employee_id" />
+      </xpath>
+      <xpath expr="//field[@name='line_ids']/list/field[@name='analytic_distribution']"
+        position="before">
+        <field name="employee_id" />
+      </xpath>
+    </field>
+  </record>
+
+  <record id="view_move_form_inherit_lin1e" model="ir.ui.view">
+    <field name="name">Account Move Line</field>
+    <field name="model">account.move.line</field>
+    <field name="inherit_id" ref="account.view_move_line_tree" />
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='ref']" position="after">
+        <field name="employee_id"
+        />
+      </xpath>
+    </field>
+  </record>
+  <record id="view_account_move_line_filter_inherit_line1" model="ir.ui.view">
+    <field name="name">Account Move Line</field>
+    <field name="model">account.move.line</field>
+    <field name="inherit_id" ref="account.view_account_move_line_filter" />
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='journal_id']" position="after">
+        <field name="employee_id"
+        />
+      </xpath>
+    </field>
+  </record>
+
+
+</odoo>

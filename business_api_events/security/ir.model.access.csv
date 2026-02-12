@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_snapchat_request,snapchat_request,model_snapchat_request,base.group_system,1,1,1,1
+access_tiktok_request,tiktok_request,model_tiktok_request,base.group_system,1,1,1,1
+access_business_request_send,business_request_send,model_business_request_send,base.group_system,1,1,1,1

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data noupdate="1">
+
+    <!-- LIST VIEW -->
+    <record id="view_whatsapp_base_list" model="ir.ui.view">
+      <field name="name">whatsapp.base.list</field>
+      <field name="model">whatsapp.base</field>
+      <field name="arch" type="xml">
+        <list string="WhatsApp Instances">
+          <field name="name"/>
+          <field name="url"/>
+          <field name="token"/>
+          <field name="template"/>
+          <field name="state"/>
+        </list>
+      </field>
+    </record>
+
+    <!-- FORM VIEW WITH SMART BUTTON -->
+    <record id="view_whatsapp_base_form" model="ir.ui.view">
+      <field name="name">whatsapp.base.form</field>
+      <field name="model">whatsapp.base</field>
+      <field name="arch" type="xml">
+        <form string="WhatsApp Instance">
+          <header>
+            <button name="view_history"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-comments"
+                    string="History"/>
+            <field name="history_ids" widget="statinfo" invisible="1"/>
+          </header>
+          <sheet>
+            <group>
+                       <!-- <button name="view_history"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-comments"
+                    string="History"/> -->
+              <field name="name"/>
+              <field name="url"/>
+              <field name="token" password="True"/>
+              <field name="template"/>
+            </group>
+            <group>
+              <field name="report_template_id"/>
+              <field name="channel_id" invisible="1"/>
+              <field name="test_number"/>
+              <field name="state"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <!-- WHATSAPP HISTORY LIST VIEW -->
+    <record id="whatsapp_history_view_list" model="ir.ui.view">
+      <field name="name">whatsapp.history.list</field>
+      <field name="model">whatsapp.history</field>
+      <field name="arch" type="xml">
+        <list string="WhatsApp History">
+          <field name="base_id" groups="base.group_no_one"/>
+          <field name="date" width="150"/>
+          <field name="recipient" width="120"/>
+          <field name="message" width="200"/>
+          <field name="response" optional="show" width="300"/>
+          <field name="success" invisible="1"/>
+        </list>
+      </field>
+    </record>
+
+    <record id="view_whatsapp_history_form" model="ir.ui.view">
+  <field name="name">whatsapp.history.form</field>
+  <field name="model">whatsapp.history</field>
+  <field name="arch" type="xml">
+    <form string="WhatsApp History">
+      <sheet>
+        <group>
+          <!-- hide the base pointer, since you’re already in context -->
+          <field name="base_id" invisible="1"/>
+          <field name="date"/>
+          <field name="recipient"/>
+          <field name="message" widget="text"/>
+          <field name="response" widget="text"/>
+          <field name="success"/>
+        </group>
+      </sheet>
+    </form>
+  </field>
+</record>
+
+
+    <!-- WINDOW ACTION -->
+    <record id="action_whatsapp_base" model="ir.actions.act_window">
+      <field name="name">Instances</field>
+      <field name="res_model">whatsapp.base</field>
+      <field name="view_mode">list,form</field>
+      <field name="view_ids" eval="[
+        (0, 0, {'view_mode': 'list', 'view_id': ref('view_whatsapp_base_list')}),
+        (0, 0, {'view_mode': 'form', 'view_id': ref('view_whatsapp_base_form')}),
+      ]"/>
+      <field name="help" type="html">
+        <p class="o_view_nocontent_smiling_face">
+          Create your first WhatsApp instance
+        </p>
+      </field>
+    </record>
+
+    <!-- MENU ITEMS -->
+    <menuitem id="whatsapp_base_menu_root"
+              name="Custom WhatsApp 2.0"
+              groups="base.group_system"
+              web_icon="whatsapp_connector,static/description/icon.png"/>
+    <menuitem id="whatsapp_base_menu_instances"
+              name="Instances"
+              parent="whatsapp_base_menu_root"
+              action="action_whatsapp_base"
+              sequence="1"/>
+  </data>
+</odoo>

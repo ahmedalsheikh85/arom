@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_product_template_form_inherit_kit" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.kit.report</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='categ_id']/parent::group" position="after">
+                <group string="Custom Report Settings">
+                    <field name="is_kit_report"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- إضافة view جديدة للـ Variant -->
+    <record id="view_product_product_form_inherit" model="ir.ui.view">
+        <field name="name">product.product.form.inherit.conversion</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_normal_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='default_code']" position="after">
+                <field name="product_type"/>
+                <field name="conversion_factor"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

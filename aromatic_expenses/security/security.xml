@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="group_expense_edit_employee" model="res.groups">
+        <field name="name">Can Edit Employees on Expenses</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="category_id" ref="base.module_category_human_resources_expenses"/>
+    </record>
+
+    <record id="hr_expense.group_hr_expense_team_approver" model="res.groups">
+        <field name="name">Team Approver</field>
+        <field name="category_id" ref="base.module_category_human_resources_expenses"/>
+        <field name="implied_ids" eval="[(4, ref('aromatic_expenses.group_expense_edit_employee'))]"/>
+    </record>
+
+    <record id="hr_expense.group_hr_expense_user" model="res.groups">
+        <field name="name">All Approver</field>
+        <field name="category_id" ref="base.module_category_human_resources_expenses"/>
+        <field name="implied_ids" eval="[(4, ref('hr_expense.group_hr_expense_team_approver'))]"/>
+    </record>
+
+    <record id="hr_expense.group_hr_expense_manager" model="res.groups">
+        <field name="name">Administrator</field>
+        <field name="category_id" ref="base.module_category_human_resources_expenses"/>
+        <field name="implied_ids" eval="[(4, ref('hr_expense.group_hr_expense_user'))]"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <record id="expense_see_own_and_created" model="ir.rule">
+        <field name="name">See Own and Created Expenses</field>
+        <field name="model_id" ref="hr_expense.model_hr_expense"/>
+        <field name="domain_force">['|', ('create_uid','=',user.id), ('employee_id', '=', user.employee_id.id)]</field>
+        <field name="groups" eval="[(4, ref('aromatic_expenses.group_expense_edit_employee'))]"/>
+    </record>
+
+</odoo>

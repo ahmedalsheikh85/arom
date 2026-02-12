@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <data>
+		
+		<!-- Category  -->
+	    <record id="category_stocks_access" model="ir.module.category">
+	        <field name="name">Stocks Access </field>
+	        <field name="sequence">11</field>
+	    </record>
+ 
+        <!-- Stocks access groups -->
+
+		<record id="group_stock_location_admin" model="res.groups">
+		    <field name="name">Stock Manager</field>
+		    <field name="category_id" ref="category_stocks_access"/>
+		    <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+		</record>
+
+		<record id="group_stock_location_user" model="res.groups">
+		    <field name="name">Stock User</field>
+		    <field name="category_id" ref="category_stocks_access"/>
+		</record>
+
+    					
+    	<!-- Picking Type  access rules -->
+     	<record id="stock_picking_type_user_access_rule" model="ir.rule">
+    		<field name="name"> stock picking type user access rule </field>
+    		<!-- <field name="model_id" ref="model_stock_picking_type"/> -->
+    		<field name="model_id" search="[('model','=','stock.picking.type')]" model="ir.model"/>
+    		<field name="groups" eval="[(4, ref('group_stock_location_user'))]"/>
+    		<field name="domain_force">[('company_id', 'in', company_ids), ('accepted_users_ids', 'in', user.id)] </field>
+    	</record>
+
+		<!-- rule on stock location -->
+		<record id="stock_location_user_access_rule" model="ir.rule">
+    		<field name="name"> stock location user access rule </field>
+    		<field name="model_id" search="[('model','=','stock.location')]" model="ir.model"/>
+			<field name="groups" eval="[(4, ref('group_stock_location_user'))]"/>
+    		<field name="domain_force">[('company_id', 'in', company_ids), ('accepted_users_ids', 'in', user.id)] </field>
+    	</record>
+		<!-- end of line -->
+
+     	<record id="stock_picking_type_admin_access_rule" model="ir.rule">
+    		<field name="name"> stock picking type admin access rule </field>
+    		<field name="model_id" ref="model_stock_picking_type"/>
+    		<field name="groups" eval="[(4, ref('group_stock_location_admin'))]"/>
+    		<field name="domain_force">[('company_id', 'in', company_ids)] </field>
+    	</record> 
+
+
+    	<!-- stock warehouses access rules -->
+     	<record id="stock_warehouses_user_access_rule" model="ir.rule">
+    		<field name="name"> stock warehouses user access rule </field>
+    		<field name="model_id" ref="model_stock_warehouse"/>
+    		<field name="groups" eval="[(4, ref('group_stock_location_user'))]"/>
+    		<field name="domain_force">[('company_id', 'in', company_ids), ('accepted_users_ids', 'in', user.id)] </field>
+    	</record> 
+
+     	<record id="stock_warehouse_admin_access_rule" model="ir.rule">
+    		<field name="name"> stock warehouse admin access rule </field>
+    		<field name="model_id" ref="model_stock_warehouse"/>
+    		<field name="groups" eval="[(4, ref('group_stock_location_admin'))]"/>
+    		<field name="domain_force">[('company_id', 'in', company_ids)] </field>
+    	</record> 
+
+	</data>
+</odoo>
+

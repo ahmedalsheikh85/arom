@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="hr_expense_view_form" model="ir.ui.view">
+        <field name="name">hr.expense.view.form.inherit</field>
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="hr_expense.hr_expense_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//t[@groups='hr_expense.group_hr_expense_team_approver']" position="attributes">
+                <attribute name="groups">aromatic_expenses.group_expense_edit_employee</attribute>
+            </xpath>
+            <xpath expr="//field[@name='employee_id'][1]" position="attributes">
+                <attribute name="domain">[]</attribute>
+            </xpath>
+            <xpath expr="//field[@name='employee_id'][2]" position="attributes">
+                <attribute name="domain">[]</attribute>
+            </xpath>
+            <xpath expr="//field[@name='analytic_distribution']" position="after">
+                <field name="manager_id" invisible="1" />
+                <field name="reference" />
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

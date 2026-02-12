@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+
+
+
+
+
+
+        <template id="custom_sales_invoice_rasma">
+                <div class="header">
+                    <div class="row" style="border-bottom: 1px solid #C8C8C8;width:100%">
+                        <div class="col-6 mb4 center" style="width:50%">
+                            <img src="/whatsapp_connector/static/src/img/rasma.jpeg"  style="max-height: 110px;idth:50%"/>
+                          </div>
+
+
+                        <div class="col-6 text-right " style="width:50%">
+                            <p>
+                                 موؤسسة   للتجارة - 
+                            </p>
+
+                        <p>
+                            الرياض - طريق انس ابن مالك - حي الملقا
+
+                        </p>
+
+
+                        <p>
+                            المملكة العربية السعودية
+
+                        </p>
+
+                    </div>
+                    <!--                    <div class="col-5 mb4 center" style="width:50%">-->
+                    <!--                        <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="max-height: 90px;-->
+                    <!--                            padding-left: 120px;" alt="Logo"/>-->
+                    <!--                    </div>-->
+
+                </div>
+
+                      </div>
+            <t t-call="web.external_layout">
+
+                <div style="margin-bottom: 2%;">
+                    <t t-set="address">
+                  <p style="font-weight: bold; border-bottom: 2px solid black; font-family: Cairo; text-align: center;">Customer Info   |   بيانات العميل</p>
+
+                    <address t-field="o.partner_id" t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}' style="text-align: center; font-family: Cairo;"/>
+
+                    <div t-if="o.partner_id.vat" class="mt16" style="text-align: center; font-family: Cairo;">
+                        Customer VAT No.: <span t-field="o.partner_id.vat"/></div>
+                    </t>
+
+                     <t t-set="information_block">
+                <p>
+                    <t t-set="qr" t-value="o.generate_qr_code()"/>
+                                <img t-if="o.qr_code_base64" style="display:block;margin:10% auto 0 auto;"
+                                     t-att-src="'/report/barcode/?type=%s&amp;value=%s&amp;width=%s&amp;height=%s'%('QR', o.qr_code_base64, 100, 100)"/>
+                </p>
+            </t>
+
+
+                </div>
+
+            <div class="page">
+                <h4>
+                    <div class="row" style="border-bottom: 3px solid black;">
+                        <div class="col-4" style="text-align:left">
+                            <span t-if="o.partner_id.company_type =='person'">
+                                Simplified Tax Invoice
+                            </span>
+                            <span t-if="o.partner_id.company_type =='company'">
+                                 Tax Invoice
+                            </span>
+                        </div>
+                        <div class="col-4 text-center">
+                            <span t-if="o.name != '/'" t-field="o.name"/>
+                        </div>
+                        <div class="col-4" style="text-align:right">
+                            <span t-if="o.partner_id.company_type =='person'">
+                                فاتورة ضريبية مبسطة
+                            </span>
+                               <span t-if="o.partner_id.company_type =='company'">
+فاتورة ضريبية
+                               </span>
+                        </div>
+                    </div>
+                </h4>
+
+                <div id="informations" style="text-align:center;" class="pb-3" >
+                    <div class="row" t-if="o.date_order" name="date_order">
+                        <div class="col-2">
+                            <strong style="white-space:nowrap">Invoice Date:
+                            </strong>
+                        </div>
+                        <div class="col-2">
+                            <b><span t-field="o.date_order"/></b>
+                        </div>
+                        <div class="col-2 text-right">
+                            <strong style="white-space:nowrap">:
+                                تاريخ الفاتورة
+                            </strong>
+                        </div>
+                    </div>
+                    <br/>
+
+                </div>
+                <br/>
+
+             <table style="width:100%;color:black;"  class="table table-sm" name="invoice_line_table">
+                    <thead>
+                        <tr>
+<!--                            <th width="10%" style="text-align:center;">Description<br/><span>الوصف</span></th>-->
+<!--                            <th width="10%" style="text-align:center;">Quantity<br/><span>الكمية</span></th>-->
+<!--                            <th width="20%" style="text-align:center;">Unit Price<br/><span>سعر الوحدة</span></th>-->
+<!--                            <th width="10%" style="text-align:center;">Taxes<br/><span>الضرائب</span></th>-->
+<!--                            <th width="10%" style="text-align:center;">Amount<br/><span>مبلغ</span></th>-->
+                            <th width="20%" style="text-align:center;">Total Price<br/><span>السعر الاجمالي</span></th>
+                            <th width="15%" style="text-align:center;">VAT Amount<br/><span>قيمة الضريبة</span></th>
+                            <th width="10%" style="text-align:center;">Taxes<br/><span>الضرائب</span></th>
+
+                            <th width="15%" style="text-align:center;">Unit Price<br/><span>سعر الوحدة</span></th>
+                            <th width="10%" style="text-align:center;">Quantity<br/><span>الكمية</span></th>
+                            <th width="30%" style="text-align:center;">Description<br/><span>الوصف</span></th>
+
+                        </tr>
+                    </thead>
+                    <tbody class="invoice_tbody text-center">
+                        <t t-set="current_subtotal" t-value="0"/>
+                        <t t-set="lines"
+                           t-value="o.lines"/>
+
+
+                        <t t-foreach="lines" t-as="line">
+                            <t t-set="current_subtotal" t-value="current_subtotal + line.price_subtotal"
+                               groups="account.group_show_line_subtotals_tax_excluded"/>
+                            <!-- <t t-set="current_subtotal" t-value="current_subtotal + line.price_total"
+                               groups="account.group_show_line_subtotals_tax_included"/> -->
+
+                            <tr>
+                                <t>
+                                <td class="text-center">
+                                        <span class="text-nowrap" t-esc="'{0:,.2f}'.format(line.price_subtotal_incl)"/>
+                                    </td>
+
+                                <td class="text-center">
+                                        <span class="text-nowrap" t-esc="'{0:,.2f}'.format(line.price_subtotal_incl - line.price_subtotal)"/>
+                                    </td>
+<!--                                 <td class="text-center o_price_total">-->
+<!--                                        <span class="text-nowrap" t-field="line.price_subtotal"/>-->
+<!--                                    </td>-->
+
+                                <td class="text-center">
+                                        <span t-out="', '.join(map(lambda x: (x.description or x.name), line.tax_ids))"
+                                              id="line_tax_ids"/>
+                                    </td>
+                                                                        <td t-if="display_discount"
+                                        class="text-center">
+                                        <span class="text-nowrap" t-field="line.discount"/>
+                                    </td>
+
+
+                                <td class="text-center">
+                                        <span class="text-nowrap" t-esc="'{0:,.2f}'.format(line.price_unit)"/>
+                                    </td>   
+
+                                 <td class="text-center">
+                                        <span t-esc="'{0:,.2f}'.format(line.qty)"/>
+                                      <!--  <span t-field="line.product_uom_id" groups="uom.group_uom"/>-->
+                                    </td>
+
+
+                                <td class="text-center"  name="account_invoice_line_name">
+                                        <t t-if="line.product_id">
+                                            <t t-set="arabic_name" t-value="line.with_context(lang='ar_001').product_id.name"/>
+                                            <t t-set="english_name" t-value="line.with_context(lang='en_US').product_id.name"/>
+
+                                            <span t-field="line.product_id.name"
+                                                t-options="{'widget': 'text'}"/>
+
+                                            <t t-if="arabic_name != english_name">
+                                                <br/>
+                                                <span t-field="line.with_context(lang='ar_001').product_id.name"
+                                                    style="text:right"
+                                                    t-options="{'widget': 'text'}"/>
+                                            </t>
+
+                                          <!-- <t t-if="line.product_id.display_name != english_name and line.product_id.name != arabic_name">
+                                                <br/>
+                                                <span t-field="line.product_id.name" t-options="{'widget': 'text'}"/>
+                                            </t>-->
+                                        </t>
+                                      <!--  <t t-else="">
+                                            <span t-field="line.product_id.name" t-options="{'widget': 'text'}"/>
+                                        </t>-->
+                                    </td>
+
+                                </t>
+                            </tr>
+
+                            <t t-if="current_section">
+                                <tr class="is-subtotal text-right">
+                                    <td colspan="99">
+                                        <strong class="mr16" style="display: inline-block">Subtotal/الإجمالي الفرعي</strong>
+                                        <span
+                                                t-esc="'{0:,.2f}'.format(current_subtotal)"
+                                                t-options='{"widget": "monetary", "display_currency": o.currency_id}'
+                                        />
+                                    </td>
+                                </tr>
+                            </t>
+                        </t>
+                    </tbody>
+                </table>
+
+
+                <div class="clearfix pt-4 pb-3">
+                    <div id="total" class="row">
+                        <div class="col-6"></div>
+                        <div class="col-6">
+                            <table class="table table-sm">
+                                <tr class="border-black o_subtotal">
+                                    <td>
+                                        <strong>
+                                            Subtotal
+                                            /
+                                            الإجمالي الفرعي
+                                        </strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-esc="'{0:,.2f}'.format(o.amount_total - o.amount_tax)"/> SR
+                                    </td>
+                                </tr>
+                                
+                                <tr class="border-black o_total">
+                                    <td>
+                                        <strong>
+                                            Total
+                                            /
+                                            المجموع
+                                        </strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <span class="text-nowrap" t-esc="'{0:,.2f}'.format(o.amount_total)"/> SR
+                                    </td>
+                                </tr>
+
+
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <p  name="payment_communication_2">
+                    <div class="row">
+                        <div class="col-6 text-left">
+
+                            <b>
+                                <span t-field="o.user_id.name"/>
+                            </b>
+                      :          مندوب المبيعات
+                        </div>
+
+                    </div>
+                </p>
+<!--                <p>-->
+<!--                                        <div class="row">-->
+
+<!--                 <div class="col-6 text-right">-->
+
+<!--                <span>-->
+<!--                                                         <span t-field="o.number_to_words"/>-->
+
+<!--                </span>-->
+<!--            </div>-->
+<!--                                        </div>-->
+<!--                </p>-->
+
+
+
+            
+
+<!--                <p>-->
+<!--                    <div class="row text-center" style="margin-top: 5%;">-->
+<!--                        <div class="col-6">-->
+<!--                            <p  style="border-top: 1px dotted #000;">Received By</p>-->
+<!--                        </div>-->
+<!--                        <div class="col-6">-->
+<!--                            <p style="border-top: 1px dotted #000;">Signature</p>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </p>-->
+                
+
+            </div>
+                                </t>
+        </template>
+
+
+
+         <template id="report_invoice_2">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-set="lang" t-value="o.partner_id.lang"/>
+                    <t
+                        t-call="whatsapp_connector.custom_sales_invoice_rasma" t-lang="lang"/>
+                </t>
+            </t>
+        </template>
+ <record id="account_invoices_rasam" model="ir.actions.report">
+            <field name="name">Point of Sale - Rasma</field>
+            <field name="model">pos.order</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">whatsapp_connector.report_invoice_2</field>
+            <field name="report_file">whatsapp_connector.report_invoice_2</field>
+<!--            <field name="attachment">(object.state == 'posted') and ((object.name or 'INV').replace('/','_')+'.pdf')</field>-->
+            <field name="binding_model_id" ref="point_of_sale.model_pos_order"/>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>

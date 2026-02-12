@@ -1,0 +1,56 @@
+<odoo>
+    <data>
+        <record id="view_zid_config__zid_form_inherit" model="ir.ui.view">
+            <field name="name">view.zid.config.zid.form.inherit</field>
+            <field name="model">zid.config</field>
+            <field name="inherit_id" ref="sh_zid_connector.view_zid_config_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='manage_log_customer']" position="after">
+                    <field name="zid_partner_id"/>
+                </xpath>
+                <xpath expr="//field[@name='zid_redirect_url']" position="after">
+                    <field name="company_id" />
+                    <field name="is_rasma"/>
+                    <field name="is_aromatic"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_zid_config_order_form" model="ir.ui.view">
+            <field name="name">view.zid.config.order.form.inherit</field>
+            <field name="model">zid.config</field>
+            <field name="inherit_id" ref="sh_zid_connector.view_zid_config_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='delivery_warehosue']" position="after">
+                    <field name="analytic_account_id"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="inherit_sh_zid_queue_inherit_list" model="ir.ui.view">
+            <field name="name">inherit.sh.zid.queue.inherit.list</field>
+            <field name="model">sh.zid.queue</field>
+            <field name="inherit_id" ref="sh_zid_connector.sh_zid_order_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='sh_note']" position="after">
+                    <field name="queue_type" />
+                    <field name="order_status" />
+                    <field name="order_creation_date" />
+                    <field name="company_id"/>
+                </xpath> 
+            </field>
+        </record>
+
+        <record id="sh_zid_customer_view_form" model="ir.ui.view">
+            <field name="name">sh_zid_customer_view_form</field>
+            <field name="model">sh.zid.queue</field>
+            <field name="inherit_id" ref="sh_zid_connector.sh_zid_customer_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='queue_sync_date']" position="after">
+                    <field name="order_creation_date" />
+                    <field name="order_status" readonly="1"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="PartnerListScreen" t-inherit="point_of_sale.PartnerList" t-inherit-mode="extension" owl="1">
+        <xpath expr="//tbody" position="replace">
+            <tbody>
+                <t t-foreach="getPartners()" t-as="partner" t-key="partner.id">
+                    <PartnerLine close="props.close"
+                                partner="partner"
+                                isSelected="props.partner?.id === partner.id"
+                                isBalanceDisplayed="isBalanceDisplayed"
+                                onClickEdit.bind="(p) => this.editPartner(p)"
+                                onClickUnselect.bind="() => this.clickPartner()"
+                                onClickOrders.bind="(p) => this.goToOrders(p)"
+                                onClickPartner.bind="clickPartner"
+                                config="pos.config.show_order"
+                                onClickShowOrder.bind="showOrders"/>
+                </t>
+            </tbody>
+        </xpath>
+        <xpath expr="//tr" position="inside">
+            <t t-if="pos.config.show_order">
+                <th />
+                <th>Orders</th>
+            </t>
+        </xpath>
+    </t>
+</templates>

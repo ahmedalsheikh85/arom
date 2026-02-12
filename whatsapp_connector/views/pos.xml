@@ -1,0 +1,64 @@
+<odoo>
+    <data>
+        <record id="inherit_view_pos_pos_form" model="ir.ui.view">
+            <field name="name">pos.order</field>
+            <field name="model">pos.order</field>
+            <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="qr_code_base64" invisible="1"/>
+                    <button name="resend_to_whats" icon="fa-whatsapp" class="oe_highlight" type="object"
+                            groups="whatsapp_connector.group_whatsapp_manager" string="Resend To WhatsApp"/>
+                </xpath>
+<!--                <xpath expr="//field[@name='refunded_orders_count']" position="before">-->
+<!--                    <button name="resend_to_whats" icon="fa-whatsapp" class="oe_highlight" type="object"-->
+<!--                            groups="whatsapp_connector.group_whatsapp_manager" string="Resend To WhatsApp"/>-->
+<!--                </xpath>-->
+            </field>
+        </record>
+      
+      
+      
+      <record id="inherit_pos_config_view_form" model="ir.ui.view">
+      <field name="name">pos.config.form.whatsapp.extension</field>
+      <field name="model">pos.config</field>
+      <field name="inherit_id" ref="point_of_sale.pos_config_view_form"/>
+      <field name="arch" type="xml">
+        <xpath expr="//setting[@id='other_devices']" position="after">
+          <div class="o_form_group">
+            <field name="sent2whats"/>
+            <field name="whatsapp_base_id"/>
+            <field name="location_map"/>
+            <field name="is_rasma"/>
+          </div>
+        </xpath>
+      </field>
+    </record>
+      
+
+
+
+<record id="inherit_pos_config_view_form" model="ir.ui.view">
+      <field name="name">pos.config.form.whatsapp.extension</field>
+      <field name="model">pos.config</field>
+      <field name="inherit_id" ref="point_of_sale.pos_config_view_form"/>
+      <field name="arch" type="xml">
+      <xpath expr="//setting[@id='other_devices']" position="after">
+          <group string="WhatsApp Settings" col="2" class="o_setting_box">
+            <!-- Toggle sending to WhatsApp -->
+            <field name="sent2whats"/>
+            <!-- Mark as Rasma option -->
+            <field name="is_rasma"/>
+            <!-- WhatsApp Instance selection, visible only if sending enabled -->
+            <field name="whatsapp_base_id"
+                   modifiers="{'required': [('sent2whats','=',True)], 'invisible': [('sent2whats','=',False)]}"/>
+            <!-- Optional location map -->
+            <field name="location_map"/>
+          </group>
+        </xpath>
+      </field>
+    </record>
+
+
+    </data>
+</odoo>

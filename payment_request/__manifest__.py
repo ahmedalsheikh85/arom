@@ -1,0 +1,21 @@
+{
+    'name': 'Payment Request Management',
+    'version': '18.0.0.0',
+    'sequence': 7,
+    'category': 'Accounting',
+    'summary': 'Payment transaction management with multi-level approval workflow',
+    'author': 'Ahmed Alsheikh',
+    'depends': ['account', 'hr', 'purchase'],
+    'data': [
+        'security/security.xml',
+        'security/ir.model.access.csv',
+        'data/data.xml',
+        'views/petty_cash_request_view.xml',
+        'views/account_payment_views.xml',
+    ],
+    'installable': True,
+    'application': True,
+    'auto_install': False,
+    'license': 'LGPL-3',
+    'images': ['static/description/icon.png'],
+}
